@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pars Leather Craft (örnek tasarım)</title>
+<meta name="description" content="Pars Leather Craft için hazırlanmış örnek satış sitesi tasarımı. Resmi site değildir.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c120c">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/logo-mark-512.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bark:#1c120c;--bark2:#281a12;--bark3:#35241a;
+  --hide:#efe3cc;--vegtan:#e2c79c;--thread:#f6ecdb;--mute:#c4ad8f;
+  --stitch:#e0843a;--saddle:#8c4a22;--ink:#24170f;--inkmute:#6d523d;--moss:#4f6b47;
+  --r-s:8px;--r-m:16px;--r-l:28px;
+  --stitchline:repeating-linear-gradient(90deg,var(--stitch) 0 9px,transparent 9px 16px);
+  --font:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:190px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bark);color:var(--thread);font:400 17px/1.55 var(--font);overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1;letter-spacing:-.025em;margin:0}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+:focus-visible{outline:3px solid var(--stitch);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stitch{height:2px;background:var(--stitchline);opacity:.75}
+
+.sample-bar{background:var(--vegtan);color:var(--ink);font-size:14px;text-align:center;padding:7px 16px}
+.sample-bar strong{font-weight:600}
+
+/* üst çubuk */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bark) 88%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px)}
+.top .bar{display:flex;align-items:center;gap:14px;min-height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
+.brand img{width:46px;height:46px;border-radius:50%}
+.brand b{font-size:20px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.05}
+.brand small{font-size:13px;color:var(--mute)}
+.icon-btn{position:relative;display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(246,236,219,.22);background:none}
+.icon-btn:hover{border-color:rgba(246,236,219,.6)}
+.icon-btn svg{width:22px;height:22px}
+.badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--stitch);color:var(--ink);font-size:12.5px;font-weight:600;display:grid;place-items:center}
+.badge[data-n="0"]{display:none}
+.icon-btn.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.18)}}
+
+/* giriş */
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(48px,7vw,96px);position:relative}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,104px);letter-spacing:-.045em;line-height:.92}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:22px 0 30px;max-width:46ch}
+.finder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:620px}
+.find{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:16px 16px 14px;border-radius:var(--r-m);border:1.5px solid rgba(246,236,219,.2);background:var(--bark2);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.find:hover{border-color:var(--stitch);background:var(--bark3);transform:translateY(-2px)}
+.find svg{width:30px;height:30px;color:var(--stitch)}
+.find b{font-size:17px;font-weight:600;line-height:1.2}
+.find small{font-size:13.5px;color:var(--mute)}
+.fan{position:relative;aspect-ratio:1/1.02;max-width:560px;justify-self:center;width:100%}
+.fan img{position:absolute;width:56%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-m);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform 1.1s var(--ease),opacity .6s;left:22%;top:10%}
+.fan img:nth-child(1){z-index:1}.fan img:nth-child(2){z-index:2}.fan img:nth-child(3){z-index:3}
+.fan.open img:nth-child(1){transform:translate(-38%,-4%) rotate(-11deg)}
+.fan.open img:nth-child(2){transform:translate(38%,-8%) rotate(9deg)}
+.fan.open img:nth-child(3){transform:translate(0,12%) rotate(-1.5deg)}
+.fan .seal{position:absolute;z-index:4;left:auto;top:auto;width:25%;aspect-ratio:1;border-radius:50%;right:6%;bottom:4%;object-fit:cover;border:5px solid var(--bark);box-shadow:0 18px 40px rgba(0,0,0,.6);transform:rotate(-8deg)}
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:34px;color:var(--mute);font-size:14.5px}
+.stats b{display:block;color:var(--thread);font-size:26px;font-weight:800;letter-spacing:-.02em}
+
+/* katalog araç çubuğu */
+.shop{background:var(--hide);color:var(--ink);padding:0 0 90px;border-radius:var(--r-l) var(--r-l) 0 0}
+.tools{position:sticky;top:70px;z-index:30;background:color-mix(in srgb,var(--hide) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--r-l) var(--r-l) 0 0;padding:16px 0 10px;box-shadow:0 8px 16px -14px rgba(36,23,15,.5)}
+.tools .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search input{width:100%;height:48px;border-radius:999px;border:1.5px solid rgba(36,23,15,.22);background:#fffaf1;padding:0 44px 0 46px;font-size:16px}
+.search input:focus{border-color:var(--saddle);outline:none;box-shadow:0 0 0 4px rgba(140,74,34,.16)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--inkmute)}
+.search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:none;display:none;place-items:center;color:var(--inkmute)}
+.search.has .clear{display:grid}
+.sel{height:48px;border-radius:999px;border:1.5px solid rgba(36,23,15,.22);background:#fffaf1;padding:0 16px}
+.favtoggle{height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(36,23,15,.22);background:#fffaf1}
+.favtoggle svg{width:18px;height:18px}
+.favtoggle[aria-pressed="true"]{background:var(--ink);color:var(--thread);border-color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(36,23,15,.2);background:none;font-size:15px;font-weight:500;color:var(--inkmute)}
+.chip:hover{color:var(--ink);border-color:rgba(36,23,15,.45)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--thread);border-color:var(--ink)}
+.chip .c{opacity:.6;margin-left:4px;font-weight:400}
+.result{font-size:14.5px;color:var(--inkmute);margin:10px 0 0}
+
+.group{padding-top:34px}
+.group h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.035em}
+.group .gh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.group .gh p{color:var(--inkmute);margin:0;font-size:15.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column}
+.card .shot{position:relative;display:block;width:100%;padding:0;border:0;border-radius:var(--r-m);overflow:hidden;aspect-ratio:4/5;background:#d9c7a8}
+.card .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .7s var(--ease)}
+.card .shot img.b{opacity:0}
+.card:hover .shot img.a{transform:scale(1.04)}
+@media (hover:hover){.card:hover .shot img.b{opacity:1}}
+.card .count{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(28,18,12,.72);color:var(--thread);font-size:13px;backdrop-filter:blur(6px)}
+.card .count svg{width:15px;height:15px}
+.fav{position:absolute;right:10px;top:10px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,250,241,.92);display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.fav svg{width:20px;height:20px;transition:transform .3s var(--ease)}
+.fav[aria-pressed="true"]{color:#b23a1e}
+.fav[aria-pressed="true"] svg path{fill:currentColor}
+.fav:active svg{transform:scale(.8)}
+.card .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:12px}
+.card h3{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card .price{font-weight:800;font-size:18px;white-space:nowrap}
+.card .sub{font-size:14px;color:var(--inkmute);margin-top:3px}
+.card .quick{position:relative;z-index:2;margin-top:12px;align-self:flex-start;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;font-weight:600;font-size:14.5px}
+.card .quick:hover{background:var(--ink);color:var(--thread)}
+.empty-state{padding:60px 0;text-align:center;color:var(--inkmute)}
+.empty-state b{display:block;font-size:22px;color:var(--ink);margin-bottom:6px}
+.empty-state button{margin-top:14px}
+
+/* butonlar */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;border:0}
+.btn.solid{background:var(--stitch);color:var(--ink)}
+.btn.solid:hover{background:#ec9550}
+.btn.ink{background:var(--ink);color:var(--thread)}
+.btn.ink:hover{background:#3a271b}
+.btn.line{border:1.5px solid currentColor;background:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ölçü rehberi + marka */
+.guide{padding:90px 0}
+.guide .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px)}
+.guide h2,.story h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.035em;margin-bottom:18px}
+.guide .card2{background:var(--bark2);border-radius:var(--r-l);padding:28px}
+.guide .card2 h3{font-size:21px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}
+.guide .card2 p{color:var(--mute);font-size:15.5px}
+.ruler{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.ruler button{height:44px;min-width:58px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(246,236,219,.25);background:none;font-weight:600}
+.ruler button[aria-pressed="true"]{background:var(--stitch);color:var(--ink);border-color:var(--stitch)}
+.lugs{height:110px;display:grid;place-items:center;margin:8px 0}
+.lugs svg{width:100%;max-width:280px;height:110px}
+.fitnote{font-size:15px;color:var(--thread);min-height:3em}
+.story{padding:0 0 100px}
+.story .grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.story .logo{width:clamp(150px,20vw,240px);aspect-ratio:1;border-radius:50%;object-fit:cover}
+.story p{color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;max-width:620px}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r-s)}
+
+footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer p{margin:0}
+
+/* ürün penceresi */
+dialog.pd{border:0;padding:0;width:min(1120px,100vw - 24px);max-height:calc(100dvh - 24px);border-radius:var(--r-l);background:var(--hide);color:var(--ink);overflow:hidden}
+dialog.pd::backdrop{background:rgba(14,9,6,.78);backdrop-filter:blur(4px)}
+dialog.pd[open]{animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}}
+.pd .in{display:grid;grid-template-columns:1.15fr 1fr;max-height:calc(100dvh - 24px)}
+.gal{min-width:0;background:var(--bark);display:flex;flex-direction:column;min-height:0;position:relative}
+.stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
+.stage img{width:100%;height:100%;max-height:calc(100dvh - 130px);object-fit:contain;transition:opacity .2s}
+.stage img.fade{opacity:.25}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(246,236,219,.9);color:var(--ink);display:grid;place-items:center;z-index:2}
+.nav.prev{left:12px}.nav.next{right:12px}
+.nav svg{width:20px;height:20px}
+.pos{position:absolute;left:14px;top:14px;padding:4px 10px;border-radius:999px;background:rgba(28,18,12,.7);color:var(--thread);font-size:13px;z-index:2}
+.thumbs{position:relative;display:flex;gap:6px;overflow-x:auto;padding:10px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.thumbs button{flex:none;width:58px;height:70px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#000;opacity:.6;scroll-snap-align:center}
+.thumbs button[aria-current="true"]{border-color:var(--stitch);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info{min-width:0;padding:30px clamp(20px,3vw,34px) 26px;overflow:auto;display:flex;flex-direction:column}
+.info .x{position:absolute;right:14px;top:14px;z-index:3}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(36,23,15,.08);display:grid;place-items:center}
+.x:hover{background:rgba(36,23,15,.16)}
+.info .cat{font-size:14px;color:var(--inkmute);margin-bottom:8px}
+.info h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;padding-right:44px}
+.info .pp{font-size:30px;font-weight:800;margin:12px 0 10px;letter-spacing:-.02em}
+.info .desc{color:var(--inkmute);font-size:16px}
+.opt{border:0;padding:0;margin:14px 0 0}
+.opt legend{font-size:14.5px;font-weight:600;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:42px;padding:6px 14px;border-radius:12px;border:1.5px solid rgba(36,23,15,.22);background:#fffaf1;font-size:15px;line-height:1.2}
+.seg input:checked+span{background:var(--ink);color:var(--thread);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--stitch);outline-offset:2px}
+.helpbtn{background:none;border:0;padding:0;margin-top:8px;color:var(--saddle);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.helpbox{font-size:14.5px;color:var(--inkmute);background:#fffaf1;border-radius:12px;padding:12px 14px;margin-top:8px}
+.colorpick{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14.5px;color:var(--inkmute)}
+.colorpick img{width:46px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.buy{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:20px}
+.step{display:flex;align-items:center;height:52px;border-radius:999px;border:1.5px solid rgba(36,23,15,.25)}
+.step button{width:46px;height:100%;border:0;background:none;font-size:20px}
+.step output{min-width:22px;text-align:center;font-weight:600}
+.buy .btn{flex:1}
+.buy .fav{position:static;box-shadow:none;border:1.5px solid rgba(36,23,15,.25);width:52px;height:52px;flex:none}
+.small{font-size:13.5px;color:var(--inkmute);margin:12px 0 0}
+
+/* sepet */
+.drawer{position:fixed;inset:0;z-index:60;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer .shade{position:absolute;inset:0;background:rgba(14,9,6,.62);opacity:0;transition:opacity .3s}
+.drawer.open .shade{opacity:1}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(450px,100%);background:var(--hide);color:var(--ink);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s var(--ease)}
+.drawer.open aside{transform:none}
+.drawer .head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 16px}
+.drawer h2{font-size:28px;letter-spacing:-.03em}
+.items{flex:1;overflow:auto;padding:0 22px;list-style:none;margin:0}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-top:1px solid rgba(36,23,15,.12);align-items:center}
+.item img{width:64px;height:78px;object-fit:cover;border-radius:10px}
+.item b{font-size:15.5px;display:block;line-height:1.3;font-weight:600}
+.item small{color:var(--inkmute);font-size:13.5px}
+.item .step{height:36px;margin-top:6px;width:max-content}
+.item .step button{width:34px;font-size:17px}
+.item .sum{font-weight:700;white-space:nowrap}
+.empty{padding:40px 0;color:var(--inkmute)}
+.checkout{padding:18px 22px calc(22px + env(safe-area-inset-bottom));background:#fffaf1}
+.total{display:flex;justify-content:space-between;font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.checkout p{font-size:13.5px;color:var(--inkmute);margin:0 0 12px}
+.checkout .btn{width:100%}
+.copied{font-size:14px;color:var(--saddle);min-height:1.4em;margin-top:8px;font-weight:600}
+
+/* mobil sepet çubuğu, bildirim */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--ink);color:var(--thread);box-shadow:0 16px 40px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .35s var(--ease)}
+.mbar.show{transform:none}
+.mbar .btn{min-height:44px;padding:0 18px}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-16px);opacity:0;background:var(--thread);color:var(--ink);padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:.3s var(--ease);z-index:80;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fly{position:fixed;z-index:90;width:60px;height:72px;border-radius:10px;object-fit:cover;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+@media (max-width:980px){
+  .hero .grid{grid-template-columns:1fr}
+  .fan{max-width:420px;order:-1}
+  .guide .grid{grid-template-columns:1fr}
+  .pd .in{grid-template-columns:1fr;overflow:auto}
+  .gal{min-height:auto}.stage{height:min(62vh,520px);flex:none}
+  .stage img{max-height:100%}
+  .info{overflow:visible}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .brand small{display:none}
+  .finder{grid-template-columns:1fr}
+  .find{flex-direction:row;align-items:center}
+  .find small{display:none}
+  .cards{grid-template-columns:repeat(2,1fr);gap:14px}
+  .card h3{font-size:15.5px}.card .price{font-size:15.5px}
+  .card .meta{flex-direction:column;gap:2px}
+  .card .quick{display:none}
+  .fav{width:38px;height:38px}
+  .tools{top:70px;padding-top:14px}
+  .search{flex-basis:100%;max-width:none}
+  .story .grid{grid-template-columns:1fr}
+  .mbar{display:flex}
+  dialog.pd{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
+  .pd .in{max-height:100dvh}
+  .info{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="sample-bar" role="note"><strong>Örnek tasarım:</strong> Bu sayfa Pars Leather Craft'a sunulmak için hazırlandı, resmi site değildir.</div>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Pars Leather Craft, sayfa başı">
+      <img src="assets/marka.jpg" alt="" width="46" height="46">
+      <span><b>Pars Leather Craft</b><small>El yapımı deri kordon ve cüzdan</small></span>
+    </a>
+    <button class="icon-btn" type="button" id="favBtn" aria-label="Beğendiklerimi göster">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <span class="badge" id="favCount" data-n="0">0</span>
+    </button>
+    <button class="icon-btn" type="button" id="openCart" aria-haspopup="dialog" aria-label="Sepeti aç">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="badge" id="cartCount" data-n="0">0</span>
+    </button>
+  </div>
+  <div class="stitch"></div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap grid">
+      <div>
+        <h1 id="h1">Saatinize göre elde dikilen deri kordon.</h1>
+        <p class="lede">Apple Watch, Panerai, Seiko ve diğer saatler için kordonlar; yanında cüzdan, kartlık ve küçük deri işler. Saatinizi seçin, size uyan modelleri gösterelim.</p>
+        <div class="finder" role="group" aria-label="Neye bakıyorsunuz?">
+          <button class="find" type="button" data-find="aw">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="8" width="14" height="16" rx="4"/><path d="M12 8V3h8v5M12 24v5h8v-5"/></svg>
+            <span><b>Apple Watch'ım var</b><br><small>Adaptörlü kordonlar</small></span>
+          </button>
+          <button class="find" type="button" data-find="kordon">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="7"/><path d="M13 9.5V3h6v6.5M13 22.5V29h6v-6.5M16 13v3l2 1.5"/></svg>
+            <span><b>Klasik saatim var</b><br><small>18 ile 26 mm arası</small></span>
+          </button>
+          <button class="find" type="button" data-find="other">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="9" width="22" height="15" rx="3"/><path d="M5 14h22M20 19h3"/></svg>
+            <span><b>Cüzdan ve aksesuar</b><br><small>Kartlık, kılıf, kese</small></span>
+          </button>
+        </div>
+        <div class="stats"><span><b id="sModels">0</b>model</span><span><b id="sPhotos">0</b>fotoğraf</span><span><b>750 TL</b>en uygun ürün</span></div>
+      </div>
+      <div class="fan" id="fan" aria-hidden="true">
+        <img src="images/web/post-062.webp" alt="">
+        <img src="images/web/post-122.webp" alt="">
+        <img src="images/web/post-049.webp" alt="">
+        <img class="seal" src="assets/marka.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="urunler" aria-labelledby="hShop">
+    <div class="tools">
+      <div class="wrap">
+        <h2 id="hShop" class="sr">Ürünler</h2>
+        <div class="row">
+          <div class="search" id="searchBox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <label class="sr" for="q">Ürünlerde ara</label>
+            <input id="q" type="search" placeholder="Ara: süet, Panerai, kartlık…" autocomplete="off">
+            <button class="clear" type="button" id="qClear" aria-label="Aramayı temizle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <label class="sr" for="sort">Sırala</label>
+          <select class="sel" id="sort">
+            <option value="rec">Önerilen sıra</option>
+            <option value="asc">Fiyat: düşükten yükseğe</option>
+            <option value="desc">Fiyat: yüksekten düşüğe</option>
+            <option value="photos">En çok fotoğraf</option>
+          </select>
+          <button class="favtoggle" type="button" id="onlyFav" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            Beğendiklerim
+          </button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+      </div>
+    </div>
+    <div class="wrap"><p class="result" id="result" aria-live="polite"></p><div id="catalog"></div></div>
+  </section>
+
+  <section class="guide" id="olcu" aria-labelledby="hGuide">
+    <div class="wrap grid">
+      <div>
+        <h2 id="hGuide">Hangi ölçü size uyar?</h2>
+        <p style="color:var(--mute)">Kordon genişliği, saat kasasındaki iki kulak arasındaki mesafedir. Çoğu saatin kasa arkasında ya da kutusunda yazar. Emin değilseniz saatinizin modelini Instagram'dan yazın, ölçüyü birlikte netleştirelim.</p>
+        <a class="btn line" href="https://www.instagram.com/pars_leather_craft/" target="_blank" rel="noopener">Instagram'dan sor</a>
+      </div>
+      <div class="card2">
+        <h3>Kulak arası mesafeyi seçin</h3>
+        <div class="ruler" id="ruler" role="group" aria-label="Kulak arası mesafe">
+          <button type="button" data-mm="18" aria-pressed="false">18 mm</button>
+          <button type="button" data-mm="20" aria-pressed="false">20 mm</button>
+          <button type="button" data-mm="22" aria-pressed="true">22 mm</button>
+          <button type="button" data-mm="24" aria-pressed="false">24 mm</button>
+          <button type="button" data-mm="26" aria-pressed="false">26 mm</button>
+        </div>
+        <div class="lugs"><svg viewBox="0 0 280 110" aria-hidden="true"><g id="lugsG"></g></svg></div>
+        <p class="fitnote" id="fitnote" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="marka" aria-labelledby="hMarka">
+    <div class="wrap grid">
+      <img class="logo" src="assets/marka.jpg" alt="Pars Leather Craft logosu" width="240" height="240">
+      <div>
+        <h2 id="hMarka">Pars Leather Craft</h2>
+        <p>Her kordon ve cüzdan, deri seçiminden dikişe kadar elde hazırlanır. Fotoğraflardaki renk ve dokulardan birini seçin; sipariş özetinizi Instagram'dan gönderin.</p>
+        <a class="btn solid" href="https://www.instagram.com/pars_leather_craft/" target="_blank" rel="noopener">Instagram'da bak</a>
+        <div class="strip" id="brandStrip"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="stitch" style="margin-bottom:24px"></div>
+  <div class="wrap">
+    <p>Pars Leather Craft</p>
+    <p>Örnek tasarım, resmi site değildir. Fiyatlar 19 Aralık 2026'da markanın Shopier mağazasından alındı ve değişebilir.</p>
+  </div>
+</footer>
+
+<dialog class="pd" id="pd" aria-labelledby="pdName">
+  <div class="in">
+    <div class="gal">
+      <div class="stage" id="stage">
+        <span class="pos" id="pdPos"></span>
+        <img id="pdImg" alt="">
+        <button class="nav prev" type="button" id="pdPrev" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="nav next" type="button" id="pdNext" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="thumbs" id="pdThumbs" aria-label="Fotoğraflar"></div>
+    </div>
+    <div class="info">
+      <button class="x" type="button" id="pdClose" aria-label="Kapat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="cat" id="pdCat"></div>
+      <h2 id="pdName"></h2>
+      <div class="pp" id="pdPrice"></div>
+      <p class="desc" id="pdDesc"></p>
+      <div id="pdOpts"></div>
+      <div class="colorpick" id="pdColor"></div>
+      <div class="buy" id="pdBuy"></div>
+      <p class="small">Sepet yalnızca bu tarayıcıda tutulur. Sipariş, özetinizi Instagram mesajıyla göndererek verilir.</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="shade" data-close></div>
+  <aside>
+    <div class="head"><h2 id="cartTitle">Sepetiniz</h2><button class="x" type="button" data-close aria-label="Sepeti kapat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ul class="items" id="items"></ul>
+    <div class="checkout">
+      <div class="total"><span>Toplam</span><span id="total">0 TL</span></div>
+      <p>Siparişler Instagram mesajıyla alınıyor. Düğmeye basınca sipariş özetiniz kopyalanır ve Instagram açılır; mesaja yapıştırmanız yeterli.</p>
+      <button class="btn ink" type="button" id="checkout">Özeti kopyala ve Instagram'ı aç</button>
+      <div class="copied" id="copied" aria-live="polite"></div>
+    </div>
+  </aside>
+</div>
+
+<div class="mbar" id="mbar"><span><b id="mTotal">0 TL</b> · <span id="mCount">0</span> ürün</span><button class="btn solid" type="button" id="mOpen">Sepete git</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="site-js">
+const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3", "post-020-4", "post-021", "post-021-2", "post-021-3", "post-021-4", "post-026", "post-028", "post-034", "post-038", "post-040", "post-054", "post-054-2", "post-054-3", "post-054-4", "post-054-5", "post-054-6", "post-055", "post-055-2", "post-055-3", "post-055-4", "post-055-5", "post-055-6", "post-059", "post-060", "post-064", "post-065", "post-066", "post-067", "post-068", "post-069", "post-071", "post-072", "post-076", "post-081", "post-083", "post-087", "post-088", "post-089", "post-091", "post-092", "post-124", "post-125", "post-128", "post-129", "post-152", "post-153", "post-154", "post-155", "post-156", "post-157", "post-158", "post-159", "post-160", "post-162", "post-163"], "aw-pueblo": ["shopier-17", "post-041", "post-047", "post-047-2", "post-047-3", "post-047-4", "post-047-5", "post-047-6", "post-047-7", "post-049", "post-049-2", "post-049-3", "post-049-4", "post-049-5", "post-049-6", "post-049-7", "post-049-8", "post-049-9", "post-049-10", "post-049-11", "post-049-12", "post-049-13", "post-050", "post-050-2", "post-050-3", "post-050-4", "post-050-5", "post-050-6", "post-050-7", "post-050-8", "post-051", "post-056", "post-056-2", "post-056-3", "post-056-4", "post-056-5", "post-056-6", "post-056-7", "post-056-8", "post-057", "post-057-2", "post-057-3", "post-057-4", "post-057-5", "post-057-6", "post-057-7", "post-057-8", "post-058", "post-061", "post-062", "post-063", "post-074", "post-075", "post-084", "post-094", "post-095", "post-096", "post-102", "post-127", "post-161"], "aw-karbon": ["shopier-06", "post-044"], "karbon24": ["shopier-07", "post-030", "post-031", "post-098"], "panerai": ["shopier-10", "post-037", "post-080", "post-097", "post-099", "post-100", "post-103", "post-104", "post-110", "post-113"], "premium": ["shopier-04", "shopier-13", "shopier-14", "post-004", "post-004-2", "post-004-3", "post-004-4", "post-005", "post-005-2", "post-005-3", "post-005-4", "post-007", "post-007-2", "post-007-3", "post-007-4", "post-007-5", "post-008", "post-008-2", "post-008-3", "post-009", "post-009-2", "post-009-3", "post-010", "post-010-2", "post-010-3", "post-010-4", "post-012", "post-012-2", "post-012-3", "post-012-4", "post-013", "post-013-2", "post-013-3", "post-013-4", "post-014", "post-014-2", "post-014-3", "post-014-4", "post-014-5", "post-015", "post-015-2", "post-015-3", "post-015-4", "post-015-5", "post-016", "post-016-2", "post-016-3", "post-016-4", "post-016-5", "post-016-6", "post-017", "post-017-2", "post-017-3", "post-017-4", "post-019", "post-019-2", "post-019-3", "post-019-4", "post-019-5", "post-019-6", "post-029", "post-032", "post-033", "post-035", "post-045", "post-070", "post-073", "post-077", "post-078", "post-085", "post-086", "post-093", "post-101", "post-105", "post-106", "post-107", "post-109", "post-115", "post-119", "post-120", "post-122", "post-132", "post-135", "post-139", "post-140"], "ozel": ["shopier-05", "shopier-12", "post-011", "post-011-2", "post-011-3", "post-018", "post-018-2", "post-018-3", "post-018-4", "post-018-5", "post-018-6", "post-023", "post-023-2", "post-023-3", "post-027", "post-036", "post-079", "post-082", "post-108", "post-121", "post-123", "post-141"], "suet": ["shopier-03", "post-006", "post-006-2", "post-006-3", "post-006-4", "post-006-5", "post-006-6", "post-022", "post-022-2", "post-022-3", "post-025", "post-052", "post-053", "post-090", "post-111", "post-112", "post-114", "post-116", "post-117", "post-118", "post-130", "post-142", "post-143", "post-144", "post-145", "post-146", "post-147", "post-148", "post-149", "post-150"], "cuzdan": ["shopier-01", "shopier-15", "post-042", "post-048", "post-048-2", "post-048-3", "post-048-4", "post-048-5", "post-048-6", "post-048-7", "post-048-8", "post-048-9", "post-048-10", "post-131", "post-151", "post-164", "post-166", "post-167", "post-168", "post-169", "post-170", "post-172", "post-173", "post-174"], "kroko": ["shopier-08", "post-165", "post-171", "post-175", "post-176", "post-177", "post-179", "post-183"], "kartlik": ["shopier-02", "shopier-09", "post-046", "post-126", "post-134", "post-138", "post-178", "post-180", "post-181", "post-182", "post-184", "post-185", "post-186", "post-187", "post-188", "post-189", "post-190", "post-191", "post-192", "post-193", "post-194", "post-195", "post-196", "post-197", "post-198", "post-199", "post-200", "post-201", "post-202", "post-203", "post-204", "post-205", "post-222", "post-229", "post-231", "post-232", "post-233", "post-234"], "gozluk": ["shopier-16", "post-024", "post-024-2", "post-024-3", "post-024-4", "post-024-5", "post-024-6", "post-024-7", "post-024-8", "post-024-9", "post-039", "post-235", "post-236", "post-237"], "pasaport": ["post-238", "post-239"], "diger": ["post-043", "post-133", "post-136", "post-206", "post-207", "post-208", "post-209", "post-210", "post-211", "post-212", "post-213", "post-214", "post-215", "post-216", "post-217", "post-218", "post-219", "post-220", "post-221", "post-223", "post-224", "post-225", "post-226", "post-227", "post-228", "post-230"], "marka": ["post-001", "post-002", "post-003", "post-137"]};
+(() => {
+  const IG = "https://www.instagram.com/pars_leather_craft/";
+  const MM = ["18 mm","20 mm","22 mm","24 mm","26 mm"];
+  const AW = ["38 / 40 / 41 mm","42 / 44 / 45 mm","46 mm","49 mm (Ultra)"];
+  const CATS = [
+    {id:"aw",    name:"Apple Watch kordonları", text:"Kasaya takılan adaptörleriyle, Apple Watch için deri kordonlar."},
+    {id:"kordon",name:"Saat kordonları",        text:"Panerai, Seiko ve diğer saatler için 18 ile 26 mm arası kordonlar."},
+    {id:"cuzdan",name:"Cüzdan ve kartlık",      text:"Kart gözlü cüzdanlar ve cebe sığan ince kartlıklar."},
+    {id:"aks",   name:"Aksesuar",               text:"Gözlük kılıfı, pasaportluk ve diğer el işleri."}
+  ];
+  const MODELS = [
+    {id:"aw-ozel",  cat:"aw", name:"Apple Watch Özel Seri Deri Kordon", price:1750, sizes:AW, text:"Düz ve desenli derilerden, kontrast dikişli Apple Watch kordonu.", tags:"apple watch özel desenli kroko"},
+    {id:"aw-pueblo",cat:"aw", name:"Apple Watch Pueblo Deri Kordon",    price:1750, sizes:AW, text:"Kullandıkça rengi koyulaşan, eskitme dokulu Pueblo deriden.", tags:"apple watch pueblo eskitme"},
+    {id:"aw-karbon",cat:"aw", name:"Apple Watch Karbon Desen Kordon",   price:1600, sizes:AW, text:"Örgü görünümlü, karbon desenli deriden Apple Watch kordonu.", tags:"apple watch karbon"},
+    {id:"panerai",  cat:"kordon", name:"Panerai 26/24 Pueblo Deri Kordon", price:1500, sizes:["26 / 24 mm","24 / 22 mm"], text:"Geniş kasalar için kalın Pueblo deri, belirgin el dikişi.", tags:"panerai pueblo geniş"},
+    {id:"premium",  cat:"kordon", name:"Premium Seri Deri Kordon", variants:[["Premium Seri Deri Kordon",1500],["Acı Kahve Premium Seri Deri Kordon",1300]], sizes:MM, text:"Seçilmiş derilerden, kenarları boyanıp parlatılmış klasik kordon.", tags:"premium acı kahve seiko klasik"},
+    {id:"ozel",     cat:"kordon", name:"Özel Seri Deri Kordon", variants:[["Özel Seri Deri Kordon",1500],["Özel Seri Taba Deri Kordon",1500]], sizes:MM, text:"Krokodil, devekuşu ve kabartma desenli özel derilerden.", tags:"özel taba kroko devekuşu"},
+    {id:"suet",     cat:"kordon", name:"Premium Seri Süet Kordon", price:1200, sizes:[...MM,"Apple Watch"], text:"Mat ve yumuşak süet. Hafif, günlük kullanımda rahat.", tags:"süet suet nubuk"},
+    {id:"karbon24", cat:"kordon", name:"24 mm Karbon Desen Deri Kordon", price:1400, sizes:["24 mm"], text:"Örgü görünümlü karbon desenli deriden, 24 mm.", tags:"karbon 24"},
+    {id:"cuzdan",   cat:"cuzdan", name:"Pueblo Seri Deri Cüzdan", variants:[["Pueblo Deri Cüzdan",1500],["Pueblo Seri Deri Cüzdan",1750]], text:"Kart gözleri ve banknot bölmesi olan, elde dikilmiş katlanır cüzdan.", tags:"cüzdan cuzdan pueblo"},
+    {id:"kroko",    cat:"cuzdan", name:"Krokodil Desen Deri Cüzdan", price:1400, text:"Krokodil desenli deriden, ince ve sağlam cüzdan.", tags:"cüzdan kroko krokodil"},
+    {id:"kartlik",  cat:"cuzdan", name:"Pueblo Deri Kartlık", variants:[["Pueblo Deri Kartlık",1200],["Pueblo Seri Deri Kartlık",1300]], text:"Birkaç kart ve katlanmış banknot alan, cebe sığan kartlık.", tags:"kartlık kartlik kart"},
+    {id:"gozluk",   cat:"aks", name:"Pueblo Seri Deri Gözlük Kılıfı", price:750, text:"Gözlüğü çantada koruyan, çıtçıtlı deri kılıf.", tags:"gözlük kılıf"},
+    {id:"pasaport", cat:"aks", name:"Krokodil Deri Pasaportluk", price:1000, text:"Pasaportu, kartları ve biniş kartını bir arada taşır.", tags:"pasaport seyahat kroko"},
+    {id:"diger",    cat:"aks", name:"Diğer el işleri", price:null, text:"Bozuk para keseleri, anahtarlıklar ve telefon kılıfları. Fiyat için Instagram'dan sorabilirsiniz.", tags:"kese anahtarlık telefon kılıf bozuk para"}
+  ].filter(m => (PHOTOS[m.id] || []).length);
+  MODELS.forEach((m, i) => m.order = i);
+
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString("tr-TR") + " TL";
+  const src = p => `images/web/${p}.webp`;
+  const low = s => s.toLocaleLowerCase("tr-TR");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const minPrice = m => m.price === null ? Infinity : m.variants ? Math.min(...m.variants.map(v => v[1])) : m.price;
+  const priceOf = (m, v) => m.variants ? m.variants[v][1] : m.price;
+  const priceLabel = m => {
+    if (m.price === null) return "Fiyat sorun";
+    if (!m.variants) return fmt(m.price);
+    const ps = m.variants.map(x => x[1]), a = Math.min(...ps), b = Math.max(...ps);
+    return a === b ? fmt(a) : `${fmt(a)}'den`;
+  };
+  const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const ICON_PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>';
+  const ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+
+  // durum
+  const state = {cat:"all", q:"", sort:"rec", onlyFav:false};
+  let favs = new Set(store("plc-fav", []));
+  const picked = {};
+
+  // giriş
+  $("sModels").textContent = MODELS.length;
+  $("sPhotos").textContent = MODELS.reduce((a, m) => a + PHOTOS[m.id].length, 0);
+  requestAnimationFrame(() => setTimeout(() => $("fan").classList.add("open"), reduce ? 0 : 250));
+  $("brandStrip").innerHTML = (PHOTOS.marka || []).map(p => `<img src="${src(p)}" alt="" loading="lazy">`).join("");
+
+  // kategori çipleri
+  const chips = $("chips");
+  const catCount = id => MODELS.filter(m => id === "all" || m.cat === id).length;
+  chips.innerHTML = [{id:"all", name:"Tümü"}, ...CATS].map(c => `<button class="chip" type="button" data-c="${c.id}" aria-pressed="${c.id==="all"}">${c.name}<span class="c">${catCount(c.id)}</span></button>`).join("");
+  chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) setCat(b.dataset.c); });
+  function setCat(c) {
+    state.cat = c;
+    chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.c === c));
+    render();
+  }
+  document.querySelectorAll("[data-find]").forEach(b => b.addEventListener("click", () => {
+    const f = b.dataset.find;
+    state.q = ""; $("q").value = ""; $("searchBox").classList.remove("has");
+    setCat(f === "other" ? "all" : f);
+    if (f === "other") { state.cat = "other"; chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", "false")); render(); }
+    $("urunler").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+  }));
+
+  // arama, sıralama, beğeniler
+  let qt;
+  $("q").addEventListener("input", e => { clearTimeout(qt); $("searchBox").classList.toggle("has", !!e.target.value); qt = setTimeout(() => { state.q = e.target.value.trim(); render(); }, 120); });
+  $("qClear").onclick = () => { $("q").value = ""; state.q = ""; $("searchBox").classList.remove("has"); render(); $("q").focus(); };
+  $("sort").onchange = e => { state.sort = e.target.value; render(); };
+  const setOnlyFav = on => { state.onlyFav = on; $("onlyFav").setAttribute("aria-pressed", on); render(); };
+  $("onlyFav").onclick = () => setOnlyFav(!state.onlyFav);
+  $("favBtn").onclick = () => { setOnlyFav(true); $("urunler").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); };
+
+  function visible() {
+    const q = low(state.q);
+    let list = MODELS.filter(m =>
+      (state.cat === "all" || (state.cat === "other" ? (m.cat === "cuzdan" || m.cat === "aks") : m.cat === state.cat)) &&
+      (!state.onlyFav || favs.has(m.id)) &&
+      (!q || q.split(/\s+/).every(w => low(`${m.name} ${m.text} ${m.tags} ${(m.variants||[]).map(v=>v[0]).join(" ")}`).includes(w))));
+    const by = {
+      rec: (a, b) => a.order - b.order,
+      asc: (a, b) => minPrice(a) - minPrice(b) || a.order - b.order,
+      desc: (a, b) => (minPrice(b) === Infinity ? -1 : minPrice(b)) - (minPrice(a) === Infinity ? -1 : minPrice(a)) || a.order - b.order,
+      photos: (a, b) => PHOTOS[b.id].length - PHOTOS[a.id].length
+    };
+    return list.sort(by[state.sort]);
+  }
+  const card = m => {
+    const ph = PHOTOS[m.id], on = favs.has(m.id);
+    return `<article class="card" data-model="${m.id}">
+      <button class="fav" type="button" data-fav="${m.id}" aria-pressed="${on}" aria-label="${m.name}, beğen">${ICON_HEART}</button>
+      <div class="shot" aria-hidden="true"><img class="a" src="${src(ph[0])}" alt="" loading="lazy" decoding="async" width="400" height="500">${ph[1] ? `<img class="b" src="${src(ph[1])}" alt="" loading="lazy" decoding="async">` : ""}
+        <span class="count">${ICON_PH}${ph.length}</span></div>
+      <div class="meta"><h3><a href="#urun/${m.id}" data-open="${m.id}">${m.name}</a></h3><span class="price">${priceLabel(m)}</span></div>
+      <div class="sub">${m.sizes ? (m.cat === "aw" ? "Tüm Apple Watch kasaları" : m.sizes.length > 2 ? `${m.sizes[0]} – ${m.sizes[m.sizes.length-1]}` : m.sizes.join(", ")) : (m.variants ? `${m.variants.length} seçenek` : "Tek model")}</div>
+      ${m.price === null ? "" : `<button class="quick" type="button" data-quick="${m.id}">Hızlı ekle</button>`}
+    </article>`;
+  };
+  function render() {
+    const list = visible(), cat = $("catalog");
+    const grouped = state.sort === "rec" && !state.q && !state.onlyFav && (state.cat === "all" || state.cat === "other");
+    if (!list.length) {
+      cat.innerHTML = `<div class="empty-state"><b>${state.onlyFav ? "Henüz beğendiğiniz bir model yok." : "Bu aramaya uyan model yok."}</b>${state.onlyFav ? "Bir modelin kalbine dokunun, burada toplansın." : "Başka bir kelime deneyin ya da tüm modellere dönün."}<br><button class="btn ink" type="button" data-reset>Tüm modelleri göster</button></div>`;
+    } else if (grouped) {
+      cat.innerHTML = CATS.map(c => { const ms = list.filter(m => m.cat === c.id); return ms.length ? `<div class="group" id="k-${c.id}"><div class="gh"><h2>${c.name}</h2><p>${c.text}</p></div><div class="cards">${ms.map(card).join("")}</div></div>` : ""; }).join("");
+    } else {
+      cat.innerHTML = `<div class="group"><div class="cards">${list.map(card).join("")}</div></div>`;
+    }
+    const parts = [];
+    if (state.q) parts.push(`“${state.q}” için`);
+    if (state.onlyFav) parts.push("beğendiklerinizden");
+    $("result").textContent = `${parts.join(" ")}${parts.length ? " " : ""}${list.length} model gösteriliyor.`;
+  }
+  $("catalog").addEventListener("click", e => {
+    const f = e.target.closest("[data-fav]"); if (f) { toggleFav(f.dataset.fav); return; }
+    const q = e.target.closest("[data-quick]"); if (q) { quickAdd(q.dataset.quick, q.closest(".card").querySelector(".shot img")); return; }
+    if (e.target.closest("[data-reset]")) { state.q = ""; $("q").value = ""; $("searchBox").classList.remove("has"); state.onlyFav = false; $("onlyFav").setAttribute("aria-pressed", "false"); setCat("all"); return; }
+    const c = e.target.closest(".card"); if (c) { e.preventDefault(); openPd(c.dataset.model); }
+  });
+
+  function toggleFav(id) {
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    put("plc-fav", [...favs]);
+    document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.setAttribute("aria-pressed", favs.has(id)));
+    $("favCount").textContent = favs.size; $("favCount").dataset.n = favs.size;
+    bump("favBtn");
+    toast(favs.has(id) ? "Beğendiklerinize eklendi." : "Beğendiklerinizden çıkarıldı.");
+    if (state.onlyFav) render();
+  }
+
+  // ürün penceresi
+  const pd = $("pd");
+  let cur = null;
+  function openPd(id, i = 0) {
+    const m = MODELS.find(x => x.id === id); if (!m) return;
+    cur = {m, i, v:0, s:0, qty:1};
+    $("pdCat").textContent = CATS.find(c => c.id === m.cat).name;
+    $("pdName").textContent = m.name;
+    $("pdDesc").textContent = m.text;
+    const ph = PHOTOS[m.id];
+    $("pdThumbs").innerHTML = ph.map((p, k) => `<button type="button" data-k="${k}" aria-label="Fotoğraf ${k+1}" aria-current="false"><img src="${src(p)}" alt="" loading="lazy"></button>`).join("");
+    const opts = [];
+    if (m.variants) opts.push(`<fieldset class="opt"><legend>Model</legend><div class="seg">${m.variants.map((v, k) => `<label><input type="radio" name="pv" value="${k}"${k?"":" checked"}><span>${v[0]} · ${fmt(v[1])}</span></label>`).join("")}</div></fieldset>`);
+    if (m.sizes) opts.push(`<fieldset class="opt"><legend>${m.cat === "aw" ? "Kasa ölçüsü" : "Kordon genişliği"}</legend><div class="seg">${m.sizes.map((s, k) => `<label><input type="radio" name="ps" value="${k}"${k?"":" checked"}><span>${s}</span></label>`).join("")}</div>
+      <button class="helpbtn" type="button" data-help aria-expanded="false">Ölçümü nasıl bulurum?</button><div class="helpbox" hidden>${m.cat === "aw" ? "Apple Watch kasa ölçüsü saatin arka yüzünde yazar (örneğin 41 mm ya da 45 mm). Aynı satırdaki ölçüler aynı kordonu kullanır." : "Kordon genişliği, kasadaki iki kulak arasındaki mesafedir. Bir cetvelle ölçebilir ya da saatinizin modelini Instagram'dan yazabilirsiniz."}</div></fieldset>`);
+    $("pdOpts").innerHTML = opts.join("");
+    $("pdBuy").innerHTML = m.price === null
+      ? `<a class="btn ink" href="${IG}" target="_blank" rel="noopener">Instagram'dan fiyat sor</a>`
+      : `<div class="step" role="group" aria-label="Adet"><button type="button" data-qd="-1" aria-label="Bir azalt">−</button><output id="pdQty">1</output><button type="button" data-qd="1" aria-label="Bir artır">+</button></div>
+         <button class="btn ink" type="button" id="pdAdd">Sepete ekle</button>
+         <button class="fav" type="button" data-fav="${m.id}" aria-pressed="${favs.has(m.id)}" aria-label="${m.name}, beğen">${ICON_HEART}</button>`;
+    updatePrice();
+    show(i, true);
+    if (!pd.open) pd.showModal();
+    if (location.hash !== `#urun/${m.id}`) history.replaceState(null, "", `${location.pathname}${location.search}#urun/${m.id}`);
+  }
+  function updatePrice() {
+    const m = cur.m;
+    $("pdPrice").textContent = m.price === null ? "Fiyat sorun" : fmt(priceOf(m, cur.v) * cur.qty) + (cur.qty > 1 ? ` (${cur.qty} adet)` : "");
+  }
+  function show(i, instant) {
+    const ph = PHOTOS[cur.m.id]; cur.i = (i + ph.length) % ph.length;
+    const img = $("pdImg");
+    const set = () => { img.src = src(ph[cur.i]); img.alt = `${cur.m.name}, fotoğraf ${cur.i+1}`; img.classList.remove("fade"); };
+    if (instant || reduce) set(); else { img.classList.add("fade"); setTimeout(set, 120); }
+    $("pdPos").textContent = `${cur.i+1} / ${ph.length}`;
+    const tb = $("pdThumbs").querySelectorAll("button");
+    tb.forEach((b, k) => b.setAttribute("aria-current", k === cur.i));
+    const th = tb[cur.i], strip = $("pdThumbs");
+    if (th && strip.scrollTo) strip.scrollTo({left: th.offsetLeft - strip.clientWidth / 2 + th.offsetWidth / 2, behavior: instant || reduce ? "auto" : "smooth"});
+    if (cur.m.price !== null) {
+      picked[cur.m.id] = ph[cur.i];
+      $("pdColor").innerHTML = `<img src="${src(ph[cur.i])}" alt="">Seçilen renk ve doku: fotoğraf ${cur.i+1}. Başka bir renk için fotoğrafları gezin.`;
+    } else $("pdColor").innerHTML = "";
+    [1, -1].forEach(d => { const n = ph[(cur.i + d + ph.length) % ph.length]; const pre = new Image(); pre.src = src(n); });
+  }
+  $("pdPrev").onclick = () => show(cur.i - 1);
+  $("pdNext").onclick = () => show(cur.i + 1);
+  $("pdThumbs").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) show(+b.dataset.k); });
+  pd.addEventListener("keydown", e => {
+    if (e.target.matches("input[type=radio]")) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(cur.i - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); show(cur.i + 1); }
+  });
+  let tx = null;
+  $("stage").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true});
+  $("stage").addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) show(cur.i + (dx < 0 ? 1 : -1)); tx = null; });
+  $("pdOpts").addEventListener("change", e => { if (e.target.name === "pv") { cur.v = +e.target.value; updatePrice(); } if (e.target.name === "ps") cur.s = +e.target.value; });
+  pd.addEventListener("click", e => {
+    if (e.target === pd) { pd.close(); return; }
+    const h = e.target.closest("[data-help]"); if (h) { const box = h.nextElementSibling; box.hidden = !box.hidden; h.setAttribute("aria-expanded", !box.hidden); return; }
+    const qd = e.target.closest("[data-qd]"); if (qd) { cur.qty = Math.max(1, Math.min(20, cur.qty + +qd.dataset.qd)); $("pdQty").textContent = cur.qty; updatePrice(); return; }
+    const f = e.target.closest("[data-fav]"); if (f) { toggleFav(f.dataset.fav); return; }
+    if (e.target.closest("#pdAdd")) {
+      const m = cur.m;
+      addToCart({mid:m.id, name: m.variants ? m.variants[cur.v][0] : m.name, price: priceOf(m, cur.v), size: m.sizes ? m.sizes[cur.s] : "", photo: PHOTOS[m.id][cur.i]}, cur.qty, $("pdImg"));
+      const b = $("pdAdd"); b.textContent = "Sepete eklendi"; setTimeout(() => { if ($("pdAdd")) b.textContent = "Sepete ekle"; }, 1800);
+    }
+  });
+  $("pdClose").onclick = () => pd.close();
+  pd.addEventListener("close", () => { if (location.hash.startsWith("#urun/")) history.replaceState(null, "", location.pathname + location.search); });
+  const fromHash = () => { const m = location.hash.match(/^#urun\/([\w-]+)/); if (m) openPd(m[1]); };
+  window.addEventListener("hashchange", fromHash);
+
+  function quickAdd(id, fromEl) {
+    const m = MODELS.find(x => x.id === id);
+    addToCart({mid:m.id, name: m.variants ? m.variants[0][0] : m.name, price: priceOf(m, 0), size: m.sizes ? m.sizes[0] : "", photo: picked[m.id] || PHOTOS[m.id][0]}, 1, fromEl);
+    if (m.sizes) toast(`${m.sizes[0]} olarak eklendi. Başka ölçü için ürüne dokunun.`);
+  }
+
+  // sepet (yalnızca bu tarayıcıda tutulur, hiçbir yere gönderilmez)
+  let cart = store("plc-cart", []);
+  if (!Array.isArray(cart)) cart = [];
+  const save = () => put("plc-cart", cart);
+  const sum = () => cart.reduce((a, c) => a + c.price * c.qty, 0);
+  function addToCart(it, qty, fromEl) {
+    const same = cart.find(c => c.name === it.name && c.size === it.size && c.photo === it.photo);
+    if (same) same.qty += qty; else cart.push({...it, qty});
+    save(); renderCart(); fly(fromEl, it.photo); bump("openCart");
+    toast(`${it.name}${it.size ? ", " + it.size : ""} sepete eklendi.`);
+  }
+  function fly(fromEl, photo) {
+    if (reduce || !fromEl || !fromEl.getBoundingClientRect) return;
+    const a = fromEl.getBoundingClientRect(), b = $("openCart").getBoundingClientRect();
+    if (!a.width) return;
+    const im = document.createElement("img"); im.className = "fly"; im.src = src(photo); im.alt = "";
+    im.style.left = (a.left + a.width/2 - 30) + "px"; im.style.top = (a.top + a.height/2 - 36) + "px";
+    (pd.open ? pd : document.body).appendChild(im);
+    const anim = im.animate([{transform:"none", opacity:1}, {transform:`translate(${b.left + b.width/2 - (a.left + a.width/2)}px, ${b.top + b.height/2 - (a.top + a.height/2)}px) scale(.25)`, opacity:.4}], {duration:650, easing:"cubic-bezier(.5,0,.75,0)"});
+    anim.onfinish = () => im.remove();
+  }
+  function renderCart() {
+    const n = cart.reduce((a, c) => a + c.qty, 0);
+    $("cartCount").textContent = n; $("cartCount").dataset.n = n;
+    $("items").innerHTML = cart.length ? cart.map((c, i) => `<li class="item"><img src="${src(c.photo)}" alt=""><div><b>${c.name}</b><small>${c.size ? c.size + " · " : ""}${fmt(c.price)}</small>
+      <div class="step"><button type="button" data-q="${i}" data-d="-1" aria-label="Bir azalt">−</button><output>${c.qty}</output><button type="button" data-q="${i}" data-d="1" aria-label="Bir artır">+</button></div></div><span class="sum">${fmt(c.price*c.qty)}</span></li>`).join("")
+      : `<li class="empty">Sepetiniz boş. Bir modele dokunun, rengini ve ölçüsünü seçip sepete ekleyin.</li>`;
+    $("total").textContent = fmt(sum());
+    $("checkout").disabled = !cart.length;
+    $("mTotal").textContent = fmt(sum()); $("mCount").textContent = n;
+    $("mbar").classList.toggle("show", n > 0);
+  }
+  $("items").addEventListener("click", e => {
+    const b = e.target.closest("[data-q]"); if (!b) return;
+    const it = cart[+b.dataset.q]; it.qty += +b.dataset.d; if (it.qty <= 0) cart.splice(+b.dataset.q, 1);
+    save(); renderCart();
+  });
+  const drawer = $("drawer");
+  const openCart = () => { if (pd.open) pd.close(); drawer.classList.add("open"); drawer.querySelector(".x").focus(); };
+  const closeCart = () => { drawer.classList.remove("open"); $("openCart").focus(); };
+  $("openCart").onclick = openCart; $("mOpen").onclick = openCart;
+  drawer.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeCart(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) closeCart(); });
+  $("checkout").onclick = async () => {
+    const lines = cart.map(c => `- ${c.name}${c.size ? " (" + c.size + ")" : ""} x${c.qty}: ${fmt(c.price*c.qty)}`);
+    const text = `Merhaba, şu ürünleri sipariş etmek istiyorum:\n${lines.join("\n")}\nToplam: ${fmt(sum())}`;
+    try { await navigator.clipboard.writeText(text); $("copied").textContent = "Sipariş özeti kopyalandı. Instagram mesajına yapıştırın."; }
+    catch { $("copied").textContent = "Özet kopyalanamadı, ürünleri mesajda yazabilirsiniz."; }
+    window.open(IG, "_blank", "noopener");
+  };
+
+  // ölçü rehberi
+  function drawLugs(mm) {
+    const w = 60 + (mm - 18) * 9, x = 140 - w/2;
+    $("lugsG").innerHTML = `<rect x="${x-18}" y="22" width="${w+36}" height="66" rx="22" fill="#4a3123"/>
+      <rect x="${x-12}" y="6" width="12" height="34" rx="4" fill="#8a6b52"/><rect x="${x+w}" y="6" width="12" height="34" rx="4" fill="#8a6b52"/>
+      <rect x="${x}" y="0" width="${w}" height="40" rx="3" fill="#b06a35"/>
+      <line x1="${x+5}" x2="${x+w-5}" y1="34" y2="34" stroke="#f6ecdb" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M${x} 102h${w}M${x} 96v12M${x+w} 96v12" stroke="#e0843a" stroke-width="2.5" fill="none"/>
+      <text x="140" y="70" fill="#f6ecdb" font-size="18" font-weight="700" text-anchor="middle" font-family="inherit">${mm} mm</text>`;
+    const fits = MODELS.filter(m => m.sizes && m.sizes.some(s => s.startsWith(String(mm))));
+    $("fitnote").innerHTML = fits.length ? `${mm} mm için ${fits.length} model var: ${fits.map(m => `<a href="#urun/${m.id}" data-open="${m.id}">${m.name}</a>`).join(", ")}.` : `${mm} mm için şu an listede model yok. Instagram'dan sorabilirsiniz.`;
+  }
+  $("ruler").addEventListener("click", e => { const b = e.target.closest("[data-mm]"); if (!b) return; $("ruler").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawLugs(+b.dataset.mm); });
+  $("fitnote").addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a) { e.preventDefault(); openPd(a.dataset.open); } });
+
+  // küçük yardımcılar
+  function bump(id) { const el = $(id); el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+  let tt; function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2600); }
+
+  $("favCount").textContent = favs.size; $("favCount").dataset.n = favs.size;
+  render(); renderCart(); drawLugs(22); fromHash();
+})();
+</script>
+</body>
+</html>
