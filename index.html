@@ -505,14 +505,13 @@ const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3"
   chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) setCat(b.dataset.c); });
   function setCat(c) {
     state.cat = c;
-    chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.c === c));
+    chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", c === "other" ? (x.dataset.c === "cuzdan" || x.dataset.c === "aks") : x.dataset.c === c));
     render();
   }
   document.querySelectorAll("[data-find]").forEach(b => b.addEventListener("click", () => {
     const f = b.dataset.find;
     state.q = ""; $("q").value = ""; $("searchBox").classList.remove("has");
-    setCat(f === "other" ? "all" : f);
-    if (f === "other") { state.cat = "other"; chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", "false")); render(); }
+    setCat(f);
     $("urunler").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
   }));
 
