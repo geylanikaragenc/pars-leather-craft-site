@@ -180,7 +180,13 @@ img{display:block;max-width:100%}
 .fitnote{font-size:15px;color:var(--text);min-height:3em}
 .story{padding:0 0 100px}
 .story .grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center}
-.story .logo{width:clamp(150px,20vw,240px);aspect-ratio:1;border-radius:50%;object-fit:cover}
+.story .grid{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(24px,4vw,48px);box-shadow:0 24px 60px -30px var(--shadow);position:relative;overflow:hidden}
+.story .grid::before{content:"";position:absolute;inset:auto -80px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 18%,transparent),transparent 70%);pointer-events:none}
+.story .logo{width:clamp(150px,20vw,240px);height:auto;aspect-ratio:1;border-radius:28px;object-fit:cover;background:#000;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line),0 24px 50px -18px var(--shadow);transform:rotate(-3deg);transition:transform .5s var(--ease)}
+.story .logo:hover{transform:rotate(0) scale(1.03)}
+.perks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.perks li{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--surface2);font-size:14px;font-weight:600}
+.perks li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
 .story p{color:var(--muted)}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:22px;max-width:620px}
 .strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:0;background:#000}
@@ -296,7 +302,11 @@ dialog.pd[open]{animation:pop .35s var(--ease)}
   .fav{width:38px;height:38px}
   .tools{top:70px;padding-top:14px}
   .search{flex-basis:100%;max-width:none}
-  .story .grid{grid-template-columns:1fr}
+  .story .grid{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .story .logo{width:150px}
+  .story p{margin-inline:auto}
+  .perks{justify-content:center}
+  .strip{margin-inline:auto}
   .mbar{display:flex}
   dialog.pd{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
   .pd .in{max-height:100dvh}
@@ -517,6 +527,7 @@ body,.find,.card2,.chip,.search input,.sel,.favtoggle,.shop,.tools,.drawer aside
       <div>
         <h2 id="hMarka">Pars Leather Craft</h2>
         <p>Her kordon ve cüzdan, deri seçiminden dikişe kadar elde hazırlanır. Fotoğraflardaki renk ve dokulardan birini seçin; sipariş özetinizi Instagram'dan gönderin.</p>
+        <ul class="perks"><li>Elde dikilir</li><li>18–26 mm ve Apple Watch</li><li>Sipariş Instagram'dan</li></ul>
         <a class="btn solid" href="https://www.instagram.com/pars_leather_craft/" target="_blank" rel="noopener">Instagram'da bak</a>
         <div class="strip" id="brandStrip"></div>
       </div>
