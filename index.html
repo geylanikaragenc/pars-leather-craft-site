@@ -6,7 +6,7 @@
 <title>Pars Leather Craft (örnek tasarım)</title>
 <meta name="description" content="Pars Leather Craft için hazırlanmış örnek satış sitesi tasarımı. Resmi site değildir.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f4f7fc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1426" media="(prefers-color-scheme: dark)">
 <script>try{var m=JSON.parse(localStorage.getItem("plc-theme")||"null");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -18,13 +18,13 @@
 <style>
 :root{
   color-scheme:light;
-  --bg:#f6f2ea;--bg2:#fbf9f4;--surface:#ffffff;--surface2:#ebe4d6;--field:#ffffff;
+  --bg:#f4f7fc;--bg2:#ffffff;--surface:#ffffff;--surface2:#e6ecf6;--field:#ffffff;
   --text:#14213d;--muted:#56617a;--line:rgba(20,33,61,.18);
-  --primary:#14213d;--on-primary:#f6f2ea;--primary-hover:#22345e;
+  --primary:#14213d;--on-primary:#ffffff;--primary-hover:#22345e;
   --green:#1d7a4c;--green-hover:#176640;--on-green:#ffffff;
   --red:#c62828;--on-red:#ffffff;
   --blue:#1d5fbf;
-  --tan:#a8713f;--tan-soft:#e9d6bd;
+  --tan:#1d5fbf;--tan-soft:#e1ebfb;
   --overlay:rgba(11,20,38,.72);--shadow:rgba(20,33,61,.28);
   --r-s:8px;--r-m:16px;--r-l:28px;
   --stitchline:repeating-linear-gradient(90deg,var(--tan) 0 9px,transparent 9px 16px);
@@ -38,7 +38,7 @@
   --green:#3fb27f;--green-hover:#56c793;--on-green:#04140c;
   --red:#ff6b6b;--on-red:#2a0505;
   --blue:#82b2ff;
-  --tan:#d4a06b;--tan-soft:#2a2418;
+  --tan:#82b2ff;--tan-soft:#13264a;
   --overlay:rgba(4,8,18,.72);--shadow:rgba(0,0,0,.6);}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
   --bg:#0b1426;--bg2:#0f1a31;--surface:#15223d;--surface2:#1d2d4f;--field:#15223d;
@@ -47,7 +47,7 @@
   --green:#3fb27f;--green-hover:#56c793;--on-green:#04140c;
   --red:#ff6b6b;--on-red:#2a0505;
   --blue:#82b2ff;
-  --tan:#d4a06b;--tan-soft:#2a2418;
+  --tan:#82b2ff;--tan-soft:#13264a;
   --overlay:rgba(4,8,18,.72);--shadow:rgba(0,0,0,.6);}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:190px;-webkit-text-size-adjust:100%}
@@ -308,11 +308,104 @@ dialog.pd[open]{animation:pop .35s var(--ease)}
 :root[data-theme="dark"] .theme-btn .sun{display:none}:root[data-theme="dark"] .theme-btn .moon{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-btn .sun{display:none}:root:not([data-theme="light"]) .theme-btn .moon{display:block}}
 body,.find,.card2,.chip,.search input,.sel,.favtoggle,.shop,.tools,.drawer aside,dialog.pd{transition:background-color .3s,color .3s,border-color .3s}
+
+/* instagram yan düğmesi */
+.igdock{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:44}
+.igbtn{width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 10px 24px var(--shadow);transition:transform .25s var(--ease)}
+.igbtn svg{width:26px;height:26px}
+.igdock:hover .igbtn,.igdock.open .igbtn{transform:scale(1.06)}
+.igcard{position:absolute;left:64px;top:50%;width:300px;transform:translate(-8px,-50%);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s var(--ease),visibility .25s;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:0 20px 50px var(--shadow);padding:14px;text-align:left}
+.igdock:hover .igcard,.igdock:focus-within .igcard,.igdock.open .igcard{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.igcard::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:12px}
+.igcard .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.igcard .who img{width:44px;height:44px;border-radius:50%}
+.igcard .who b{display:block;font-size:15.5px;line-height:1.2}
+.igcard .who small{color:var(--muted);font-size:13px}
+.igcard .banner{width:100%;aspect-ratio:900/297;object-fit:cover;border-radius:10px;background:#000}
+.igcard .btn{width:100%;margin-top:12px;min-height:46px;background:var(--blue);color:#fff}
+:root[data-theme="dark"] .igcard .btn{color:#06122a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .igcard .btn{color:#06122a}}
+
+/* yardım asistanı */
+.botbtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:46;height:56px;padding:0 20px 0 16px;border-radius:999px;border:0;display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:var(--on-primary);font-weight:600;box-shadow:0 14px 34px var(--shadow)}
+.botbtn svg{width:24px;height:24px}
+.bot{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:47;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 120px));display:flex;flex-direction:column;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:0 30px 70px var(--shadow);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+.bot.open{opacity:1;visibility:visible;transform:none}
+.bot header{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.bot header img{width:38px;height:38px;border-radius:50%}
+.bot header b{display:block;font-size:16px;line-height:1.2}
+.bot header small{color:var(--muted);font-size:12.5px}
+.bot header .x{margin-left:auto}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45}
+.msg.b{background:var(--surface2);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.u{background:var(--primary);color:var(--on-primary);border-bottom-right-radius:6px;align-self:flex-end}
+.msg a{color:var(--blue);font-weight:600}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.msg .go{display:inline-block;margin-top:6px;margin-right:6px;padding:5px 11px;border-radius:999px;border:1.5px solid var(--blue);background:none;color:var(--blue);font-weight:600;font-size:13.5px}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-2px)}}
+.quickq{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+.quickq button{flex:none;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:none;font-size:13.5px;color:var(--text)}
+.quickq button:hover{border-color:var(--blue);color:var(--blue)}
+.botin{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.botin input{flex:1;min-width:0;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);padding:0 16px;font-size:15.5px}
+.botin input:focus{outline:none;border-color:var(--blue)}
+.botin button{width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:var(--on-green);display:grid;place-items:center}
+.botin button svg{width:20px;height:20px}
+.botnote{font-size:11.5px;color:var(--muted);text-align:center;padding:0 12px 8px}
+@media (max-width:640px){
+  .botbtn{bottom:calc(84px + env(safe-area-inset-bottom));padding:0;width:56px;justify-content:center}
+  .botbtn span{display:none}
+  .bot{right:12px;left:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom));height:calc(100dvh - 90px)}
+  .igdock{left:10px;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));transform:none}
+  .igbtn{width:48px;height:48px}
+  .igcard{left:0;top:auto;bottom:60px;transform:translateY(8px);width:min(300px,calc(100vw - 24px))}
+  .igdock:hover .igcard,.igdock:focus-within .igcard,.igdock.open .igcard{transform:none}
+}
+
+/* hareket */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--green));z-index:90}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);animation:wordIn .8s var(--ease) forwards}
+@keyframes wordIn{to{opacity:1;transform:none}}
+.hero .lede,.hero .finder,.hero .stats{opacity:0;animation:fadeUp .8s var(--ease) forwards}
+.hero .lede{animation-delay:.45s}.hero .finder{animation-delay:.6s}.hero .stats{animation-delay:.75s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.fan{transition:transform .5s var(--ease);transform:perspective(1200px) rotateX(var(--fx,0deg)) rotateY(var(--fy,0deg))}
+.fan .seal{animation:spinIn 1.2s var(--ease) .9s both}
+@keyframes spinIn{from{opacity:0;transform:rotate(-200deg) scale(.4)}to{opacity:1;transform:rotate(-8deg)}}
+.card .shot{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease),box-shadow .4s}
+.card:hover .shot{box-shadow:0 22px 40px -18px var(--shadow)}
+.card .shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 55%);opacity:0;transition:opacity .3s}
+.card:hover .shot::after{opacity:1}
+.find svg{transition:transform .4s var(--ease)}
+.find:hover svg{transform:translateY(-3px) rotate(-8deg) scale(1.1)}
+.ticker{overflow:hidden;background:var(--primary);color:var(--on-primary);padding:14px 0;white-space:nowrap}
+.ticker .tr{display:inline-flex;gap:40px;animation:tick 38s linear infinite;padding-left:40px}
+.ticker:hover .tr{animation-play-state:paused}
+.ticker span{font-weight:700;font-size:17px;letter-spacing:.01em;display:inline-flex;align-items:center;gap:40px}
+.ticker span::after{content:"✦";color:var(--green)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.btn{position:relative;overflow:hidden;transition:transform .2s var(--ease),background-color .2s}
+.btn:active{transform:scale(.97)}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.botbtn{animation:botPulse 2.4s ease-in-out 2s 3}
+@keyframes botPulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--blue) 25%,transparent),0 14px 34px var(--shadow)}}
+.igbtn{animation:igBob 3.2s ease-in-out infinite}
+@keyframes igBob{50%{transform:translateY(-4px)}}
+.badge{transition:transform .3s var(--ease)}
+.chip{transition:background-color .25s,color .25s,border-color .25s,transform .2s var(--ease)}
+.chip:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero h1 .w,.hero .lede,.hero .finder,.hero .stats{opacity:1;animation:none}.fan,.card .shot{transform:none}}
 </style>
 </head>
 <body>
 <div class="sample-bar" role="note"><strong>Örnek tasarım:</strong> Bu sayfa Pars Leather Craft'a sunulmak için hazırlandı, resmi site değildir.</div>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Pars Leather Craft, sayfa başı">
@@ -366,6 +459,7 @@ body,.find,.card2,.chip,.search input,.sel,.favtoggle,.shop,.tools,.drawer aside
     </div>
   </section>
 
+  <div class="ticker" aria-hidden="true"><div class="tr"><span>El dikişi</span><span>Pueblo deri</span><span>Apple Watch kordonları</span><span>Panerai 26/24</span><span>Süet kordonlar</span><span>Kartlık ve cüzdan</span><span>Krokodil desen</span><span>Her saate özel ölçü</span><span>El dikişi</span><span>Pueblo deri</span><span>Apple Watch kordonları</span><span>Panerai 26/24</span><span>Süet kordonlar</span><span>Kartlık ve cüzdan</span><span>Krokodil desen</span><span>Her saate özel ölçü</span></div></div>
   <section class="shop" id="urunler" aria-labelledby="hShop">
     <div class="tools">
       <div class="wrap">
@@ -478,6 +572,29 @@ body,.find,.card2,.chip,.search input,.sel,.favtoggle,.shop,.tools,.drawer aside
 </div>
 
 <div class="mbar" id="mbar"><span><b id="mTotal">0 TL</b> · <span id="mCount">0</span> ürün</span><button class="btn solid" type="button" id="mOpen">Sepete git</button></div>
+
+<div class="igdock" id="igdock">
+  <button class="igbtn" type="button" id="igBtn" aria-expanded="false" aria-controls="igCard" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+  </button>
+  <div class="igcard" id="igCard">
+    <div class="who"><img src="assets/marka.jpg" alt="" width="44" height="44"><span><b>Pars Leather Craft</b><small>@pars_leather_craft</small></span></div>
+    <img class="banner" src="assets/banner.webp" alt="Pars Leather Craft afişi" loading="lazy">
+    <a class="btn" href="https://www.instagram.com/pars_leather_craft/" target="_blank" rel="noopener">Instagram profiline git</a>
+  </div>
+</div>
+<button class="botbtn" type="button" id="botBtn" aria-expanded="false" aria-controls="bot">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3" stroke-linecap="round"/></svg>
+  <span>Yardım</span>
+</button>
+<section class="bot" id="bot" role="dialog" aria-label="Yardım asistanı">
+  <header><img src="assets/marka.jpg" alt=""><span><b>Yardım asistanı</b><small>Model, fiyat, ölçü ve sipariş</small></span>
+    <button class="x" type="button" id="botClose" aria-label="Kapat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quickq" id="quickq"></div>
+  <div class="botin"><input id="botQ" type="text" placeholder="Bir şey sorun: 22 mm kordon, fiyat…" aria-label="Sorunuz" autocomplete="off" enterkeyhint="send"><button type="button" id="botSend" aria-label="Gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+  <p class="botnote">Asistan bu tarayıcıda çalışır, yazdıklarınız hiçbir yere gönderilmez.</p>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script id="site-js">
@@ -756,12 +873,12 @@ const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3"
   // ölçü rehberi
   function drawLugs(mm) {
     const w = 60 + (mm - 18) * 9, x = 140 - w/2;
-    $("lugsG").innerHTML = `<rect x="${x-18}" y="22" width="${w+36}" height="66" rx="22" fill="#4a3123"/>
-      <rect x="${x-12}" y="6" width="12" height="34" rx="4" fill="#8a6b52"/><rect x="${x+w}" y="6" width="12" height="34" rx="4" fill="#8a6b52"/>
-      <rect x="${x}" y="0" width="${w}" height="40" rx="3" fill="#b06a35"/>
-      <line x1="${x+5}" x2="${x+w-5}" y1="34" y2="34" stroke="#f6ecdb" stroke-width="2" stroke-dasharray="6 5"/>
+    $("lugsG").innerHTML = `<rect x="${x-18}" y="22" width="${w+36}" height="66" rx="22" fill="#1d2d4f"/>
+      <rect x="${x-12}" y="6" width="12" height="34" rx="4" fill="#56617a"/><rect x="${x+w}" y="6" width="12" height="34" rx="4" fill="#56617a"/>
+      <rect x="${x}" y="0" width="${w}" height="40" rx="3" fill="#2f6fd0"/>
+      <line x1="${x+5}" x2="${x+w-5}" y1="34" y2="34" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5"/>
       <path d="M${x} 102h${w}M${x} 96v12M${x+w} 96v12" style="stroke:var(--blue)" stroke-width="2.5" fill="none"/>
-      <text x="140" y="70" fill="#f6ecdb" font-size="18" font-weight="700" text-anchor="middle" font-family="inherit">${mm} mm</text>`;
+      <text x="140" y="70" fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle" font-family="inherit">${mm} mm</text>`;
     const fits = MODELS.filter(m => m.sizes && m.sizes.some(s => s.startsWith(String(mm))));
     $("fitnote").innerHTML = fits.length ? `${mm} mm için ${fits.length} model var: ${fits.map(m => `<a href="#urun/${m.id}" data-open="${m.id}">${m.name}</a>`).join(", ")}.` : `${mm} mm için şu an listede model yok. Instagram'dan sorabilirsiniz.`;
   }
@@ -779,7 +896,105 @@ const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3"
   if (darkMq.addEventListener) darkMq.addEventListener("change", syncTheme);
   syncTheme();
   $("favCount").textContent = favs.size; $("favCount").dataset.n = favs.size;
+
+  // Instagram yan düğmesi
+  const igd = $("igdock");
+  $("igBtn").onclick = () => { const o = !igd.classList.contains("open"); igd.classList.toggle("open", o); $("igBtn").setAttribute("aria-expanded", o); };
+  document.addEventListener("click", e => { if (!igd.contains(e.target)) { igd.classList.remove("open"); $("igBtn").setAttribute("aria-expanded", "false"); } });
+
+  // Yardım asistanı (kurallı, yalnızca sitedeki bilgilerle cevap verir)
+  const bot = $("bot"), msgs = $("msgs");
+  const norm = s => low(s).replace(/[ıi̇]/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c").replace(/[^a-z0-9 ]/g, " ");
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const has = (q, words) => words.some(w => q.includes(w));
+  const modelLine = m => `<li>${esc(m.name)}: <b>${priceLabel(m)}</b> <button class="go" type="button" data-bot-open="${m.id}">Göster</button></li>`;
+  const IG_LINK = `<a href="${IG}" target="_blank" rel="noopener">Instagram'dan</a>`;
+  const QUICK = ["Fiyatlar", "Hangi ölçü bana uyar?", "Apple Watch kordonu", "Nasıl sipariş veririm?", "Cüzdan ve kartlık"];
+  function say(html, who = "b") { const d = document.createElement("div"); d.className = "msg " + who; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+  function findModels(q) {
+    const words = q.split(/\s+/).filter(w => w.length > 2 && !["kordon","deri","seri","icin","fiyat","fiyati","kac","var","mi","mu","ne","kadar","model","modeli"].includes(w));
+    return MODELS.filter(m => words.length && words.some(w => norm(`${m.name} ${m.tags} ${(m.variants||[]).map(v=>v[0]).join(" ")}`).includes(w)));
+  }
+  function answer(raw) {
+    const q = norm(raw);
+    const mm = (q.match(/\b(18|20|22|24|26)\s*mm\b/) || q.match(/\b(18|20|22|24|26)\b/) || [])[1];
+    const awSize = (q.match(/\b(38|40|41|42|44|45|46|49)\b/) || [])[1];
+    if (has(q, ["merhaba","selam","iyi gunler","hey"])) return "Merhaba! Model, fiyat, ölçü ya da sipariş hakkında sorabilirsiniz.";
+    if (has(q, ["tesekkur","sagol","eyvallah"])) return "Rica ederim. Başka bir sorunuz olursa buradayım.";
+    if (has(q, ["kargo","teslim","kac gun","ne zaman gelir","iade","degisim","garanti","odeme","kapida","havale","kredi karti"]))
+      return `Kargo, teslim süresi, ödeme ve iade bilgileri bu örnek sitede yer almıyor. Bunları ${IG_LINK} doğrudan sorabilirsiniz.`;
+    if (has(q, ["isim","yazdir","ozel siparis","kisiye ozel","renk sec","ozel renk","logo bas"]))
+      return `Kişiye özel istekler için ${IG_LINK} yazmanız yeterli. Ürün sayfasında fotoğrafları gezerek beğendiğiniz rengi de seçebilirsiniz.`;
+    if (has(q, ["siparis","nasil alirim","satin","sepet","almak istiyorum"]))
+      return `Sipariş üç adımda:<ul><li>Bir modele dokunup rengini ve ölçüsünü seçin, sepete ekleyin.</li><li>Sepette "Özeti kopyala ve Instagram'ı aç"a basın.</li><li>Kopyalanan özeti Instagram mesajına yapıştırıp gönderin.</li></ul>`;
+    if (has(q, ["instagram","iletisim","ulas","mesaj","telefon","whatsapp"]))
+      return `Pars Leather Craft'a ${IG_LINK} ulaşabilirsiniz. Soldaki Instagram düğmesi de profili açar.`;
+    if (mm) {
+      const fits = MODELS.filter(m => m.sizes && m.sizes.some(s => s.startsWith(mm)));
+      return fits.length ? `${mm} mm için ${fits.length} model var:<ul>${fits.map(modelLine).join("")}</ul>` : `${mm} mm için listede model yok. ${IG_LINK} sorabilirsiniz.`;
+    }
+    if (awSize || has(q, ["apple watch","applewatch","akilli saat"])) {
+      const aw = MODELS.filter(m => m.cat === "aw");
+      return `${awSize ? awSize + " mm kasaya uyan modeller. " : ""}Apple Watch kordonları tüm kasa ölçüleri için var, ürün sayfasında kasanızı seçersiniz:<ul>${aw.map(modelLine).join("")}</ul>`;
+    }
+    if (has(q, ["olcu","genislik","kac mm","hangi mm","uyar","boyut","beden"]))
+      return `Kordon genişliği, saat kasasındaki iki kulak arasındaki mesafedir. Cetvelle ölçebilirsiniz. Apple Watch'ta kasa ölçüsü saatin arkasında yazar. <button class="go" type="button" data-bot-go="olcu">Ölçü rehberini aç</button>`;
+    const found = findModels(q);
+    if (found.length) return `Şunları buldum:<ul>${found.slice(0, 6).map(modelLine).join("")}</ul>`;
+    if (has(q, ["cuzdan","kartlik","kart"])) return `Cüzdan ve kartlık modelleri:<ul>${MODELS.filter(m => m.cat === "cuzdan").map(modelLine).join("")}</ul>`;
+    if (has(q, ["aksesuar","gozluk","pasaport","kese","anahtarlik"])) return `Aksesuarlar:<ul>${MODELS.filter(m => m.cat === "aks").map(modelLine).join("")}</ul>`;
+    if (has(q, ["ucuz","en uygun","butce"])) { const s = MODELS.filter(m => m.price !== null).sort((a, b) => minPrice(a) - minPrice(b)).slice(0, 4); return `En uygun fiyatlı modeller:<ul>${s.map(modelLine).join("")}</ul>`; }
+    if (has(q, ["fiyat","kac para","kac tl","ucret","ne kadar"]))
+      return `Fiyatlar kategoriye göre:<ul>${CATS.map(c => { const ms = MODELS.filter(m => m.cat === c.id && m.price !== null); return ms.length ? `<li>${c.name}: ${fmt(Math.min(...ms.map(minPrice)))}'den başlıyor</li>` : ""; }).join("")}</ul>Bir model adı yazarsanız fiyatını gösteririm.`;
+    return `Bunu tam anlayamadım. Model adı, ölçü (örneğin 22 mm) ya da "sipariş" yazabilirsiniz. Diğer sorular için ${IG_LINK} ulaşabilirsiniz.`;
+  }
+  function ask(text) {
+    const t = text.trim(); if (!t) return;
+    say(esc(t), "u");
+    const w = say('<span class="typing"><i></i><i></i><i></i></span>');
+    setTimeout(() => { w.innerHTML = answer(t); msgs.scrollTop = msgs.scrollHeight; }, reduce ? 0 : 450);
+  }
+  $("quickq").innerHTML = QUICK.map(q => `<button type="button">${q}</button>`).join("");
+  $("quickq").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+  $("botSend").onclick = () => { ask($("botQ").value); $("botQ").value = ""; $("botQ").focus(); };
+  $("botQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("botSend").click(); } });
+  msgs.addEventListener("click", e => {
+    const o = e.target.closest("[data-bot-open]"); if (o) { openPd(o.dataset.botOpen); return; }
+    const g = e.target.closest("[data-bot-go]"); if (g) { setBot(false); $(g.dataset.botGo).scrollIntoView({behavior: reduce ? "auto" : "smooth"}); }
+  });
+  let greeted = false;
+  function setBot(o) {
+    bot.classList.toggle("open", o); $("botBtn").setAttribute("aria-expanded", o);
+    if (o && !greeted) { greeted = true; say("Merhaba, ben Pars Leather Craft'ın yardım asistanıyım. Model, fiyat, ölçü ya da sipariş hakkında sorabilirsiniz."); }
+    if (o) setTimeout(() => $("botQ").focus(), 50);
+  }
+  $("botBtn").onclick = () => setBot(!bot.classList.contains("open"));
+  $("botClose").onclick = () => { setBot(false); $("botBtn").focus(); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && bot.classList.contains("open") && !pd.open) setBot(false); });
   render(); renderCart(); drawLugs(22); fromHash();
+  // hareket
+  const prog = $("progress");
+  const onScroll = () => { const h = document.documentElement; prog.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`; };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  const h1 = $("h1");
+  if (!reduce) h1.innerHTML = h1.textContent.split(" ").map((w, i) => `<span class="w" style="animation-delay:${i * 70}ms">${w}</span>`).join(" ");
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"}) : null;
+  const reveal = root => { (root || document).querySelectorAll(".card, .group .gh, .guide .card2, .guide h2, .story .grid > *, .strip img").forEach((el, i) => {
+    if (el.classList.contains("rv")) return; el.classList.add("rv"); el.style.transitionDelay = `${(i % 4) * 70}ms`; io ? io.observe(el) : el.classList.add("in"); }); };
+  new MutationObserver(() => reveal($("catalog"))).observe($("catalog"), {childList:true});
+  reveal();
+  const countUp = (el, to) => { if (reduce) { el.textContent = to; return; } const t0 = performance.now(); const step = n => { const p = Math.min(1, (n - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  [["sModels", +$("sModels").textContent], ["sPhotos", +$("sPhotos").textContent]].forEach(([id, n]) => countUp($(id), n));
+  const fan = $("fan");
+  if (!reduce && matchMedia("(hover:hover)").matches) {
+    document.querySelector(".hero").addEventListener("pointermove", e => { const r = fan.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; fan.style.setProperty("--fy", `${x * 10}deg`); fan.style.setProperty("--fx", `${-y * 8}deg`); });
+    document.querySelector(".hero").addEventListener("pointerleave", () => { fan.style.setProperty("--fy", "0deg"); fan.style.setProperty("--fx", "0deg"); });
+    $("catalog").addEventListener("pointermove", e => { const s = e.target.closest(".shot"); if (!s) return; const r = s.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      s.style.setProperty("--ry", `${(x - .5) * 10}deg`); s.style.setProperty("--rx", `${(.5 - y) * 10}deg`); s.style.setProperty("--gx", `${x * 100}%`); s.style.setProperty("--gy", `${y * 100}%`); });
+    $("catalog").addEventListener("pointerout", e => { const s = e.target.closest(".shot"); if (s && !s.contains(e.relatedTarget)) { s.style.setProperty("--ry", "0deg"); s.style.setProperty("--rx", "0deg"); } });
+  }
+  document.addEventListener("pointerdown", e => { const b = e.target.closest(".btn"); if (!b || reduce) return; const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height); const s = document.createElement("span"); s.className = "ripple"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d/2}px;top:${e.clientY - r.top - d/2}px`; b.appendChild(s); setTimeout(() => s.remove(), 650); });
+
 })();
 </script>
 </body>
