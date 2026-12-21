@@ -245,7 +245,7 @@ dialog.pd[open]{animation:pop .35s var(--ease)}
 .small{font-size:13.5px;color:var(--muted);margin:12px 0 0}
 
 /* sepet */
-.drawer{position:fixed;inset:0;z-index:60;visibility:hidden}
+.drawer{margin:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;position:fixed;inset:0;z-index:60;visibility:hidden}
 .drawer.open{visibility:visible}
 .drawer .shade{position:absolute;inset:0;background:rgba(14,9,6,.62);opacity:0;transition:opacity .3s}
 .drawer.open .shade{opacity:1}
@@ -254,7 +254,7 @@ dialog.pd[open]{animation:pop .35s var(--ease)}
 .drawer .head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 16px}
 .drawer h2{font-size:28px;letter-spacing:-.03em}
 .items{flex:1;overflow:auto;padding:0 22px;list-style:none;margin:0}
-.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent);align-items:center}
+.item{display:grid;grid-template-columns:minmax(40px,64px) minmax(0,1fr) auto;gap:12px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent);align-items:center}
 .item img{width:64px;height:78px;object-fit:cover;border-radius:10px}
 .item b{font-size:15.5px;display:block;line-height:1.3;font-weight:600}
 .item small{color:var(--muted);font-size:13.5px}
@@ -263,9 +263,13 @@ dialog.pd[open]{animation:pop .35s var(--ease)}
 .item .sum{font-weight:700;white-space:nowrap}
 .empty{padding:40px 0;color:var(--muted)}
 .checkout{padding:18px 22px calc(22px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
-.total{display:flex;justify-content:space-between;font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.total{display:flex;justify-content:space-between;gap:12px;font-size:clamp(16px,5vw,24px);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
 .checkout p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
-.checkout .btn{width:100%}
+.checkout{max-height:62dvh;overflow:auto}
+.checkout .btn{width:100%;margin-top:6px}
+.checkout [hidden]{display:none!important}
+.checkout textarea{width:100%;min-height:72px;resize:vertical;padding:8px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px}
+.checkout details{font-size:13px;margin:8px 0}
 .btn.shopier{background:var(--green);color:var(--on-green);margin-bottom:8px}
 .btn.shopier:hover{background:var(--green-hover)}
 .paybox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
@@ -534,7 +538,7 @@ body,.find,.card2,.chip,.search input,.sel,.favtoggle,.shop,.tools,.drawer aside
       <div class="paybox">
         <div><b>1. Seçin</b><span>Modeli açın, fotoğrafları gezerek rengi, sonra ölçüyü seçin.</span></div>
         <div><b>2. Sepete ekleyin</b><span>Birden fazla ürünü sepette toplayın, toplam tutarı görün.</span></div>
-        <div><b>3. Tamamlayın</b><span id="step3">Sepetteki özeti Instagram mesajıyla gönderin, ödeme ve kargo orada konuşulur.</span></div>
+        <div><b>3. Tamamlayın</b><span id="step3">Özeti kopyalayın. İsterseniz Instagram mesajıyla stok, fiyat ve kargo bilgilerini sorun.</span></div>
       </div>
     </div>
   </section>
@@ -544,7 +548,7 @@ body,.find,.card2,.chip,.search input,.sel,.favtoggle,.shop,.tools,.drawer aside
       <div>
         <h2 id="hMarka">Pars Leather Craft</h2>
         <p>Her kordon ve cüzdan, deri seçiminden dikişe kadar elde hazırlanır. Fotoğraflardaki renk ve dokulardan birini seçin; sipariş özetinizi Instagram'dan gönderin.</p>
-        <ul class="perks"><li>Elde dikilir</li><li>18–26 mm ve Apple Watch</li><li>Sipariş Instagram'dan</li></ul>
+        <ul class="perks"><li>Elde dikilir</li><li>18–26 mm ve Apple Watch</li><li>Instagram’dan fiyat teyidi</li></ul>
         <a class="btn solid" href="https://www.instagram.com/pars_leather_craft/" target="_blank" rel="noopener">Instagram'da bak</a>
         <div class="strip" id="brandStrip"></div>
       </div>
@@ -580,25 +584,29 @@ body,.find,.card2,.chip,.search input,.sel,.favtoggle,.shop,.tools,.drawer aside
       <div id="pdOpts"></div>
       <div class="colorpick" id="pdColor"></div>
       <div class="buy" id="pdBuy"></div>
-      <p class="small">Sepet yalnızca bu tarayıcıda tutulur. Sipariş, özetinizi Instagram mesajıyla göndererek verilir.</p>
+      <p class="small">Sepet yalnızca bu tarayıcıda tutulur. Site ödeme almaz. Özeti kopyalayıp Instagram’da stok ve fiyat teyidi isteyebilirsiniz.</p>
     </div>
   </div>
 </dialog>
 
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+<dialog class="drawer" id="drawer" aria-labelledby="cartTitle">
   <div class="shade" data-close></div>
   <aside>
     <div class="head"><h2 id="cartTitle">Sepetiniz</h2><button class="x" type="button" data-close aria-label="Sepeti kapat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <ul class="items" id="items"></ul>
     <div class="checkout">
-      <div class="total"><span>Toplam</span><span id="total">0 TL</span></div>
-      <p id="checkoutNote">Siparişler Instagram mesajıyla alınıyor. Düğmeye basınca sipariş özetiniz kopyalanır ve Instagram açılır; mesaja yapıştırmanız yeterli.</p>
-      <a class="btn shopier" id="shopierPay" href="https://www.shopier.com/ParsCraftLeather" target="_blank" rel="noopener" hidden>Shopier ile güvenli öde</a>
-      <button class="btn ink" type="button" id="checkout">Özeti kopyala ve Instagram'ı aç</button>
+      <div class="total"><span>Ürün ara toplamı</span><span id="total">0 TL</span></div>
+      <p id="checkoutNote">Bu örnek site ödeme almaz ve sipariş göndermez. Mesajı göndermeden önce stok, güncel fiyat, kargo ve teslim süresini satıcıyla doğrulayın.</p>
+      <div id="orderActions" hidden>
+        <details id="orderDetails"><summary>Sipariş talebi özetini göster</summary><textarea id="orderSummary" readonly aria-label="Sipariş talebi özeti" rows="3"></textarea></details>
+        <button class="btn ink" type="button" id="checkout">1. Sipariş özetini kopyala</button>
+        <a class="btn line" href="https://www.instagram.com/pars_leather_craft/" target="_blank" rel="noopener noreferrer">2. Instagram’da mesajı kendin gönder</a>
+        <a class="btn shopier" id="shopierPay" href="https://www.shopier.com/ParsCraftLeather" target="_blank" rel="noopener noreferrer" hidden>Shopier mağazasını aç (sepet aktarılmaz)</a>
+      </div>
       <div class="copied" id="copied" aria-live="polite"></div>
     </div>
   </aside>
-</div>
+</dialog>
 
 <div class="mbar" id="mbar"><span><b id="mTotal">0 TL</b> · <span id="mCount">0</span> ürün</span><button class="btn solid" type="button" id="mOpen">Sepete git</button></div>
 
@@ -738,7 +746,7 @@ const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3"
         <span class="count">${ICON_PH}${ph.length}</span></div>
       <div class="meta"><h3><a href="#urun/${m.id}" data-open="${m.id}">${m.name}</a></h3><span class="price">${priceLabel(m)}</span></div>
       <div class="sub">${m.sizes ? (m.cat === "aw" ? "Tüm Apple Watch kasaları" : m.sizes.length > 2 ? `${m.sizes[0]} – ${m.sizes[m.sizes.length-1]}` : m.sizes.join(", ")) : (m.variants ? `${m.variants.length} seçenek` : "Tek model")}</div>
-      ${m.price === null ? "" : `<button class="quick" type="button" data-quick="${m.id}">Hızlı ekle</button>`}
+      ${m.price === null ? "" : `<button class="quick" type="button" data-quick="${m.id}">${m.sizes || m.variants ? "Seçenekleri gör" : "Hızlı ekle"}</button>`}
     </article>`;
   };
   function render() {
@@ -793,7 +801,7 @@ const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3"
       ? `<a class="btn ink" href="${IG}" target="_blank" rel="noopener">Instagram'dan fiyat sor</a>`
       : `<div class="step" role="group" aria-label="Adet"><button type="button" data-qd="-1" aria-label="Bir azalt">−</button><output id="pdQty">1</output><button type="button" data-qd="1" aria-label="Bir artır">+</button></div>
          <button class="btn ink" type="button" id="pdAdd">Sepete ekle</button>
-         ${SHOP.open ? `<a class="btn line" href="${shopierUrl(m.id)}" target="_blank" rel="noopener">Shopier'de satın al</a>` : ""}
+         ${SHOP.open ? `<a class="btn line" href="${shopierUrl(m.id)}" target="_blank" rel="noopener">Ürünü Shopier’de incele</a>` : ""}
          <button class="fav" type="button" data-fav="${m.id}" aria-pressed="${favs.has(m.id)}" aria-label="${m.name}, beğen">${ICON_HEART}</button>`;
     updatePrice();
     show(i, true);
@@ -850,18 +858,37 @@ const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3"
 
   function quickAdd(id, fromEl) {
     const m = MODELS.find(x => x.id === id);
+    if (m.sizes || m.variants) { openPd(id); return; }
     addToCart({mid:m.id, name: m.variants ? m.variants[0][0] : m.name, price: priceOf(m, 0), size: m.sizes ? m.sizes[0] : "", photo: picked[m.id] || PHOTOS[m.id][0]}, 1, fromEl);
-    if (m.sizes) toast(`${m.sizes[0]} olarak eklendi. Başka ölçü için ürüne dokunun.`);
+
   }
 
   // sepet (yalnızca bu tarayıcıda tutulur, hiçbir yere gönderilmez)
   let cart = store("plc-cart", []);
-  if (!Array.isArray(cart)) cart = [];
+  const itemKey = c => JSON.stringify([c.mid, c.name, c.size, c.photo]);
+  const MAX_QTY = 99;
+  const cleanCart = input => {
+    const rows = new Map();
+    if (!Array.isArray(input)) return [];
+    for (const row of input) {
+      if (!row || !Number.isInteger(row.qty) || row.qty < 1) continue;
+      const m = MODELS.find(x => x.id === row.mid && x.price !== null);
+      if (!m || !PHOTOS[m.id].includes(row.photo) || !(m.sizes || [""]).includes(row.size)) continue;
+      const v = m.variants ? m.variants.findIndex(x => x[0] === row.name) : row.name === m.name ? 0 : -1;
+      if (v < 0) continue;
+      const it = {mid:m.id, name:m.variants ? m.variants[v][0] : m.name, size:row.size, photo:row.photo, price:priceOf(m,v), qty:row.qty};
+      const key = itemKey(it);
+      it.qty = Math.min(MAX_QTY, it.qty + (rows.get(key)?.qty || 0));
+      rows.set(key,it);
+    }
+    return [...rows.values()];
+  };
+  cart = cleanCart(cart);
   const save = () => put("plc-cart", cart);
   const sum = () => cart.reduce((a, c) => a + c.price * c.qty, 0);
   function addToCart(it, qty, fromEl) {
-    const same = cart.find(c => c.name === it.name && c.size === it.size && c.photo === it.photo);
-    if (same) same.qty += qty; else cart.push({...it, qty});
+    const same = cart.find(c => itemKey(c) === itemKey(it));
+    if (same) same.qty = Math.min(MAX_QTY, same.qty + qty); else cart.push({...it, qty:Math.min(MAX_QTY, qty)});
     save(); renderCart(); fly(fromEl, it.photo); bump("openCart");
     toast(`${it.name}${it.size ? ", " + it.size : ""} sepete eklendi.`);
   }
@@ -879,30 +906,60 @@ const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3"
     const n = cart.reduce((a, c) => a + c.qty, 0);
     $("cartCount").textContent = n; $("cartCount").dataset.n = n;
     $("items").innerHTML = cart.length ? cart.map((c, i) => `<li class="item"><img src="${src(c.photo)}" alt=""><div><b>${c.name}</b><small>${c.size ? c.size + " · " : ""}${fmt(c.price)}</small>
-      <div class="step"><button type="button" data-q="${i}" data-d="-1" aria-label="Bir azalt">−</button><output>${c.qty}</output><button type="button" data-q="${i}" data-d="1" aria-label="Bir artır">+</button></div></div><span class="sum">${fmt(c.price*c.qty)}</span></li>`).join("")
+      <div class="step"><button type="button" data-q="${i}" data-d="-1" aria-label="Bir azalt">−</button><output>${c.qty}</output><button type="button" data-q="${i}" data-d="1" aria-label="Bir artır"${c.qty >= MAX_QTY ? " disabled" : ""}>+</button><button type="button" data-q="${i}" data-remove aria-label="${c.name} ürününü kaldır">×</button></div></div><span class="sum">${fmt(c.price*c.qty)}</span></li>`).join("")
       : `<li class="empty">Sepetiniz boş. Bir modele dokunun, rengini ve ölçüsünü seçip sepete ekleyin.</li>`;
     $("total").textContent = fmt(sum());
-    $("checkout").disabled = !cart.length;
+    $("orderActions").hidden = !cart.length;
+    $("orderSummary").value = cart.length ? orderSummary() : "";
+    $("copied").textContent = "";
     $("mTotal").textContent = fmt(sum()); $("mCount").textContent = n;
     $("mbar").classList.toggle("show", n > 0);
   }
   $("items").addEventListener("click", e => {
     const b = e.target.closest("[data-q]"); if (!b) return;
-    const it = cart[+b.dataset.q]; it.qty += +b.dataset.d; if (it.qty <= 0) cart.splice(+b.dataset.q, 1);
+    const i = +b.dataset.q;
+    if (b.hasAttribute("data-remove")) cart.splice(i, 1);
+    else { const it = cart[i]; it.qty = Math.min(MAX_QTY, it.qty + +b.dataset.d); if (it.qty <= 0) cart.splice(i, 1); }
     save(); renderCart();
+    ($("items").querySelector(`[data-q="${Math.min(i, cart.length - 1)}"]:not(:disabled)`) || drawer.querySelector(".x")).focus();
   });
   const drawer = $("drawer");
-  const openCart = () => { if (pd.open) pd.close(); drawer.classList.add("open"); drawer.querySelector(".x").focus(); };
-  const closeCart = () => { drawer.classList.remove("open"); $("openCart").focus(); };
+  let cartTrigger;
+  const openCart = e => {
+    if (drawer.open) return;
+    if (pd.open) pd.close();
+    cartTrigger = e.currentTarget;
+    drawer.classList.add("open");
+    drawer.showModal();
+    drawer.querySelector(".x").focus();
+  };
+  const closeCart = () => { if (drawer.open) drawer.close(); };
   $("openCart").onclick = openCart; $("mOpen").onclick = openCart;
   drawer.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeCart(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) closeCart(); });
+  drawer.addEventListener("close", () => {
+    drawer.classList.remove("open");
+    (cartTrigger?.getClientRects().length ? cartTrigger : $("openCart")).focus();
+  });
+  function orderSummary() {
+    const lines = cart.map(c => {
+      const p = PHOTOS[c.mid].indexOf(c.photo) + 1;
+      const m = MODELS.find(m => m.id === c.mid);
+      const model = m.name === c.name ? c.name : `${m.name} / ${c.name}`;
+      return `- ${model}${c.size ? " · " + c.size : ""} · fotoğraf ${p} (${c.photo}) · ${c.qty} adet: ${fmt(c.price*c.qty)}`;
+    });
+    return `Merhaba, aşağıdaki ürünlerin müsaitliğini ve güncel fiyatını öğrenebilir miyim?\n${lines.join("\n")}\nTahmini ürün ara toplamı: ${fmt(sum())} (kargo hariç).\nKargo ücreti ve teslim süresini de paylaşabilir misiniz?`;
+  }
   $("checkout").onclick = async () => {
-    const lines = cart.map(c => `- ${c.name}${c.size ? " (" + c.size + ")" : ""} x${c.qty}: ${fmt(c.price*c.qty)}`);
-    const text = `Merhaba, şu ürünleri sipariş etmek istiyorum:\n${lines.join("\n")}\nToplam: ${fmt(sum())}`;
-    try { await navigator.clipboard.writeText(text); $("copied").textContent = "Sipariş özeti kopyalandı. Instagram mesajına yapıştırın."; }
-    catch { $("copied").textContent = "Özet kopyalanamadı, ürünleri mesajda yazabilirsiniz."; }
-    window.open(IG, "_blank", "noopener");
+    const summary = $("orderSummary"), text = summary.value;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (summary.value === text) $("copied").textContent = "Özet kopyalandı. Instagram’da mesaja yapıştırıp gönderebilirsiniz.";
+    } catch {
+      if (summary.value !== text || !drawer.open) return;
+      $("orderDetails").open = true; summary.focus(); summary.select();
+      $("copied").textContent = "Özet seçildi. Kopyalayıp Instagram’daki mesajınıza yapıştırın.";
+    }
   };
 
   // ölçü rehberi
@@ -961,7 +1018,7 @@ const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3"
     if (has(q, ["isim","yazdir","ozel siparis","kisiye ozel","renk sec","ozel renk","logo bas"]))
       return `Kişiye özel istekler için ${IG_LINK} yazmanız yeterli. Ürün sayfasında fotoğrafları gezerek beğendiğiniz rengi de seçebilirsiniz.`;
     if (has(q, ["siparis","nasil alirim","satin","sepet","almak istiyorum"]))
-      return `Sipariş üç adımda:<ul><li>Bir modele dokunup rengini ve ölçüsünü seçin, sepete ekleyin.</li>${SHOP.open ? `<li>Sepette "Shopier ile güvenli öde"ye basıp kartla ödeyin.</li><li>Dilerseniz özeti Instagram'dan da gönderebilirsiniz.</li>` : `<li>Sepette "Özeti kopyala ve Instagram'ı aç"a basın.</li><li>Kopyalanan özeti Instagram mesajına yapıştırıp gönderin.</li>`}</ul>`;
+      return `Bir modelin ölçüsünü ve fotoğrafını seçin, sepete ekleyin ve özeti kopyalayın. Dilerseniz özeti Instagram mesajı olarak kendiniz gönderebilirsiniz. Bu site sipariş veya ödeme almaz.`;
     if (has(q, ["instagram","iletisim","ulas","mesaj","telefon","whatsapp"]))
       return `Pars Leather Craft'a ${IG_LINK} ulaşabilirsiniz. Soldaki Instagram düğmesi de profili açar.`;
     if (mm) {
@@ -1008,9 +1065,7 @@ const PHOTOS = {"aw-ozel": ["shopier-11", "post-020", "post-020-2", "post-020-3"
   document.addEventListener("keydown", e => { if (e.key === "Escape" && bot.classList.contains("open") && !pd.open) setBot(false); });
   if (SHOP.open) {
     $("shopierPay").hidden = false;
-    $("checkout").className = "btn line"; $("checkout").textContent = "Instagram'dan sipariş ver";
-    $("checkoutNote").textContent = "Ödemeyi Shopier'de kartla yapabilir ya da özetinizi Instagram'dan gönderebilirsiniz.";
-    $("step3").textContent = "Shopier'de kartla ödeyin ya da sepet özetini Instagram'dan gönderin.";
+    $("step3").textContent = "Instagram’dan fiyat isteyin veya Shopier mağazasını açın. Bu sitedeki sepet Shopier’e aktarılmaz.";
   }
   render(); renderCart(); drawLugs(22); fromHash();
   // hareket

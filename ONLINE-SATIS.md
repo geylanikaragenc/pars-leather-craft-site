@@ -1,22 +1,11 @@
-# Online satışı açmak
+# Satın alma akışı
 
-Site statik (GitHub Pages). Ödeme markanın kendi Shopier mağazasında alınır, bu yüzden veritabanı ve sunucu gerekmez.
+Bu GitHub Pages önizlemesi hiçbir ödeme veya sipariş almaz. Sepet yalnızca tarayıcıda tutulur. Kullanıcı model ve ölçüyü seçer, sepeti inceler, özeti kopyalar ve isterse Instagram’da kendisi gönderir. Özet ürün, varyant, ölçü, fotoğraf referansı ve adet içerir; ürün ara toplamı tahminidir ve kargo dahil değildir. Site stok, teslim süresi veya iade koşulu taahhüt etmez.
 
-## Sitede hazır olanlar
-- Sepet, ürün seçimi (renk, ölçü, adet) ve sipariş özeti
-- Shopier ödeme düğmeleri: sepette "Shopier ile güvenli öde", ürün penceresinde "Shopier'de satın al"
-- Shopier kapalıyken her şey Instagram siparişine döner
+## Shopier’i açmadan önce
 
-## Açmak için
-1. Marka Shopier panelinden satışları yeniden açar (mağaza şu an "satışlara ara verdi" uyarısı gösteriyor).
-2. `index.html` içinde `const SHOP = { open: false` satırını `open: true` yapın.
-3. İsteğe bağlı: ürüne özel Shopier bağlantılarını `SHOPIER_URLS` içine ekleyin, örnek:
-   `const SHOPIER_URLS = { "suet": "https://www.shopier.com/ParsCraftLeather/12345678" };`
-   Eklenmeyen ürünlerde mağaza ana sayfası açılır.
-
-## Markanın / sizin yapmanız gerekenler
-- Markadan site için yazılı onay
-- Shopier'de satışların açılması ve ürün bağlantılarının paylaşılması
-- Alan adı (isteğe bağlı) ve GitHub Pages'te özel alan adı ayarı
-- Sayfadaki "Örnek tasarım" uyarısının kaldırılması (marka onayından sonra)
-- Mesafeli satış sözleşmesi, KVKK ve iade metinleri markanın bilgileriyle Shopier'de zaten yer alıyor; siteye ayrıca eklenecekse markanın bilgileriyle hazırlanmalı
+1. Marka sahibinden sitenin ve görsellerin kullanım onayını alın.
+2. Shopier mağazası satışlara ara verdiği için `SHOP.open` kapalıdır. Marka satışa yeniden başlayınca mağazanın ve ürün sayfalarının gerçekten sipariş kabul ettiğini doğrulayın.
+3. Doğrulanmış ürün bağlantılarını `SHOPIER_URLS` içine ekleyin. Site sepetinin Shopier’e aktarılmadığını belirtmeye devam edin. Kullanıcı seçimlerini ve nihai toplamı Shopier’de yeniden doğrular.
+4. Marka ile kargo, teslim, iade ve kişisel veri metinlerini ve gerekli satış bilgilerini doğrulayın. Siteye kart bilgisi alanı veya ödeme onayı eklemeyin.
+5. Uçtan uca mağaza testi ancak marka tarafından sağlanan güvenli test yöntemiyle yapılmalı. Alan adı ayrı bir adımdır.
